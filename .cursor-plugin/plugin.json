@@ -1,0 +1,28 @@
+{
+  "name": "tangstack",
+  "displayName": "tangstack",
+  "version": "0.1.0",
+  "description": "Personal skill stack for AI coding agents, inspired by pstack.",
+  "author": {
+    "name": "BrianNTang"
+  },
+  "homepage": "https://github.com/BrianNTang/tangstack",
+  "repository": "https://github.com/BrianNTang/tangstack",
+  "license": "MIT",
+  "logo": "assets/icon.svg",
+  "keywords": [
+    "tangstack",
+    "skills",
+    "agent-skills",
+    "workflow",
+    "principles"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "skills",
+    "workflow",
+    "principles"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/"
+}
