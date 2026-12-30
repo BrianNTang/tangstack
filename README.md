@@ -8,13 +8,11 @@ Inspired by Lauren Tan's ([`@poteto`](https://x.com/poteto)) [`pstack`](https://
 
 ## Skills
 
-*No skills yet.* This repository is initialized and ready to catalog skills as they are built.
-
-When skills are added, they will live under [`skills/`](./skills/) and be indexed here:
+Skills live under [`skills/`](./skills/) and are indexed here:
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| *(coming soon)* | — | — |
+| [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Ambient inline upskiller and full bidirectional translator between engineering and applied domains (UI/UX, art, game dev, finance, healthcare, etc.) — injects high-specificity domain terms as you build, surfaces unknown unknowns, and translates domain ↔ engineering impact both ways. |
 
 ## Install
 
