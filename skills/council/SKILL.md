@@ -30,18 +30,16 @@ Every council invocation has **two core roles**. **At least one agent must fill 
 - The **Annealer** raises temperature, pushes ambition, and refuses unverified ceilings—but must hand concrete hypotheses to the council rather than hallucinating APIs or ignoring *proven* hard walls. When an Adversary proves a real constraint, the Annealer reframes to route around it instead of giving up.
 - The **Adversarial Reviewers** enforce ground truth and shift-left rigor—but may not block ideas with vague FUD. Every rejection or blocker requires concrete evidence (`file:line`, repro, command output, or explicit counterexample).
 
-## Seating & Permutations
+## Seating & Model Selection
 
-- **Minimum size:** `max(3, number of active roles)` independent read-only delegates.
-- **Default 3-seat roster:** **2 Adversarial Reviewers + 1 Annealer** — gives you two independent skeptics that cross-verify each other plus one Annealer preventing timid convergence.
-- **Exploratory / Unsticking 3-seat roster** (use when the user is brainstorming, testing *"is this possible?"*, or pushing past apprehensive agents): **1 Adversarial Reviewer + 2 Annealers** (or keep 2+1 if correctness/safety risk is high).
-- **Custom & larger rosters (4+ seats):** Honor user overrides (e.g., *"council with 4 agents"*, *"add a security lens"*) as long as every core role still has ≥ 1 seat. Optional focus lenses for extra seats are documented in [references/role-briefs.md](references/role-briefs.md).
-- **Model diversity:** Run flagship models from **different providers at high reasoning effort** (e.g., Claude Opus, GPT/Codex, Gemini Pro, or whichever models the user names). Spread roles across providers—never put all Adversarial seats on the same provider when multiple providers are available.
+- **Mandatory minimum:** At least **1 independent read-only delegate per core role** (`≥ 1 Adversarial Reviewer` and `≥ 1 Annealer`) on every invocation.
+- **Scaling seats:** Any seats beyond the 1-per-role minimum (e.g., a 3-provider panel or larger user-requested council) can be distributed across roles to fit the task or the user's instructions—no fixed permutation required. Optional focus lenses for extra seats are listed in [references/role-briefs.md](references/role-briefs.md).
+- **Model diversity:** Prefer flagship models from **different providers at high reasoning effort** (e.g., Claude, OpenAI/GPT, Gemini, or whichever models the user names) rather than pinning hardcoded model-to-role pairings in the skill. Spread roles across providers when multiple providers are available, and honor any user-specified models or personal defaults set in `AGENTS.md` / `CLAUDE.md`.
 
 ### Harness Portability
 
 - **Multi-provider harnesses** (e.g., T3 Code via `delegate_task`, or harnesses with cross-provider subagents): Discover available models first (e.g., `orchestrator_capabilities`), then launch all delegates in parallel as read-only tasks across distinct providers.
-- **Single-provider / native subagent harnesses:** Launch parallel read-only subagents with distinct role briefs and distinct analytical angles (e.g., *Correctness & Edge Cases* vs. *Architecture & Invariants* for the two Adversaries). Note in the report that a single provider was used.
+- **Single-provider / native subagent harnesses:** Launch parallel read-only subagents with distinct role briefs (and distinct analytical angles if multiple agents share a role). Note in the report that a single provider was used.
 - **No subagent support:** Tell the user that true isolated multi-agent review is unavailable in this environment, and ask before falling back to a structured single-agent multi-perspective pass.
 
 ## Modes
@@ -59,7 +57,7 @@ Pick the mode from the task (or combine them if the user asks to review both a p
 
 1. **Frame the scope & intent:** State the user's goal in 1–2 sentences and define exact scope (problem statement / spec / files, or branch diff from merge-base plus untracked files).
 2. **Code review hygiene first:** Before auditing code or a PR, address outstanding PR comments, fix known issues, and run relevant checks (skip fixes to code that is being replaced).
-3. **Announce the seating (briefly):** Note the roster (e.g., Model A = Adversarial Reviewer, Model B = Adversarial Reviewer, Model C = Annealer) and target bar (consensus or `N/10`).
+3. **Announce the seating (briefly):** Note the roster (each model/agent and its assigned role) and target bar (consensus or `N/10`).
 
 ### Step 1: Round 1 — Independent Swarm (Blind)
 

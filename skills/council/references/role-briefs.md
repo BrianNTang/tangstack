@@ -124,7 +124,7 @@ ANTI-COP-OUT AUDIT:
 
 ---
 
-## Optional Focus Lenses (For 4+ Seat Councils or Explicit User Requests)
+## Optional Focus Lenses (For Additional Seats or Explicit User Requests)
 
 Keep at least 1 `Adversarial Reviewer` and 1 `Annealer` first. Additional seats can pair either role with a specialized angle:
 
