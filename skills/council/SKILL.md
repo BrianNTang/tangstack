@@ -118,3 +118,4 @@ Load on demand when running a council session:
 
 - [references/role-briefs.md](references/role-briefs.md) — Copy-ready Round 1 and Round 2+ prompts for `Adversarial Reviewer`, `Annealer`, and optional specialist lenses.
 - [references/reporting-templates.md](references/reporting-templates.md) — Thread summary format, Claim & Challenge Ledger, deadlock escalation shape, and PR table template.
+- **Standalone Annealer:** Want to run the Annealer playbook solo (or ambiently) without convening a full multi-agent council? See [annealer](../annealer/SKILL.md). `council` keeps its own inline Annealer role brief so either skill works cleanly when installed independently.

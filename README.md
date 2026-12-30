@@ -12,6 +12,7 @@ Skills live under [`skills/`](./skills/) and are indexed here:
 
 | Skill | Category | Description |
 | --- | --- | --- |
+| [`annealer`](./skills/annealer/SKILL.md) | Exploration & Anti-Cop-Out | Standalone simulated-annealing, Chaos Monkey, and anti-cop-out skill — triggers both ambiently (catching unproven *"too hard / not possible"* hedges inline) and on-demand (full Anchor Inversion, Chaos Monkey perturbation, and grounded peak-finding) to break mode collapse without a full council. |
 | [`council`](./skills/council/SKILL.md) | Review & Deliberation | Multi-agent adversarial and simulated-annealing council for feature design, exploration, and code/PR reviews — enforces mandatory coverage of both **Adversarial Reviewers** (fact-checking, falsification, cross-examination) and **Annealers** (simulated annealing, Chaos Monkey perturbation, controlled delusion, Anchor Inversion, and anti-cop-out hill-climbing), looping until convergence. |
 | [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Ambient inline upskiller and full bidirectional translator between engineering and applied domains (UI/UX, art, game dev, finance, healthcare, etc.) — injects high-specificity domain terms as you build, surfaces unknown unknowns, and translates domain ↔ engineering impact both ways. |
 
