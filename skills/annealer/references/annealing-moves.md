@@ -1,95 +1,54 @@
-# Annealing Moves, Templates & Worked Examples
+# Annealer examples and tools
 
-Load this reference when running a Full Annealing Pass, spawning a standalone Annealer subagent, or calibrating the difference between cosmetic collapse and a genuine structural rival.
+## Following the same objective across turns
 
----
+**Normal — “Fix the disappearing last edit when I save a draft.”** Reproduce the last edit followed immediately by Save. Compare the editor value, sent payload and reloaded draft. Test both a stale payload and a late response overwriting the screen. Delay the first autosave until after manual save returns to distinguish them.
 
-## Output Templates
+**Hard — “Go harder.”** If reordering corrupts storage, ask what would make an older write impossible to commit. Compare server-enforced revisions with serializing client writes. A second tab can bypass a single tab's queue. Try both the original reproduction and an independent two-tab test.
 
-### Ambient Temperature Check (Inline — 3 Lines)
+**Max — “Go harder” again.** Suppose rejecting stale writes still loses legitimate edits. Imagine there were no overwrites. Try an append-only edit history, then address its storage cost with periodic snapshots. Start again from a different premise. Could a single current revision plus an unsynced local draft preserve both versions without a full history? Replay overlapping offline edits and reconnect in reverse order. Check for silent loss and unnecessary conflicts before choosing. Keep the simpler fix if it passes.
 
-Use when auto-triggered during normal work so you challenge a cop-out without hijacking the thread:
+**Already at max.** Look for an untested failure such as a crash mid-replay. If there's no credible gap, report what held up. Never add a new subsystem just to demonstrate effort.
 
-```markdown
-**Annealer Check**
-- **Premise / ceiling challenged:** <the "too hard / not possible" claim or shared assumption>
-- **Reality check:** <proven wall with `file:line`/evidence, OR fake constraint / route-around discovered>
-- **Move:** <higher-leverage path taken or concrete option offered>
+These are conditional examples. Only claim checks that actually ran.
+
+## Optimizing a prompt or skill
+
+Pick representative requests, a known failure and a near miss that should stay outside scope. Hold out a fresh request when possible. Compare behavior on the same inputs and settings. More effort can buy more independent tests or a better evaluation, even when the winning prompt gets shorter.
+
+For example, a triage prompt that blames every timeout on the database may improve when required to cite evidence. If that fails, remove the demand to name a cause. This initially loses useful diagnoses. Develop the alternative by locating the last known success and first failure, then restore direct diagnosis only where that evidence isolates a cause. Test on a confirmed database fault, a proxy timeout after a successful query and an incomplete trace. Check that an unrelated translation still works.
+
+## Measured search
+
+Use this only for a repeatable, comparable objective. The agent handles the setup. Never ask the user for numerical search settings.
+
+1. Choose a meaningful unit from the task before searching. Convert all measurements to **higher is better** in those units. If a 20 ms change matters, use `-p95_ms / 20` with milliseconds or `-p95_seconds / 0.020` with seconds. For a fixed test set, one additional correct case can be one unit. Recheck noisy measurements. If the scale is arbitrary, use qualitative evidence instead.
+2. Keep hard requirements outside the score. Exclude invalid candidates. Keep the strongest valid solution available while testing temporary setbacks. A promising change and its repair can be proposed together, even if an earlier isolated version was rejected.
+3. Use [anneal.py](../scripts/anneal.py) from the skill folder when Python 3 is available. Each run replays the scores. Save the printed seed and numbered candidates. Append one new score at a time, including prior rejections. Build from `current` and protect `best`. On escalation, start a fresh search from the best verified result with the new effort and prior evidence. Never reinterpret old decisions under a new schedule.
+4. Stop early when the outcome is verified. At the end, compare the best candidate to the baseline on fresh evidence. If the check fails, keep the strongest verified result and address the failure within scope.
+
+The helper only decides which candidate to explore next. It does not generate solutions, evaluate them or certify completion. Without an executable random source, use the qualitative workflow in [SKILL.md](../SKILL.md).
+
+### Illustrative replay
+
+Suppose the baseline passes seven cases. Two alternatives tie, then a different approach passes six but enables a follow-up that passes nine. The numbers below are hypothetical.
+
+```sh
+python3 scripts/anneal.py hard 7 7 7 --seed 7
+python3 scripts/anneal.py hard 7 7 7 6 --seed 7
+python3 scripts/anneal.py hard 7 7 7 6 9 --seed 7
 ```
 
-### Full Annealing Report (On-Demand)
+After the two ties, the helper suggests changing the premise. With this seed, #3 becomes current while #0 remains best. The follow-up #4 becomes best. For real work, omit the seed on the first call and reuse the generated seed thereafter.
 
-Use when explicitly asked to anneal a plan, spec, architecture, or diff:
+### Internal policy
 
-```markdown
-## Annealer Pass — <Target / Scope>
+The [Metropolis rule](https://doi.org/10.1126/science.220.4598.671) accepts a loss of `d` units with probability `exp(-d/T)`. Improvements and ties advance current. Only a strict improvement replaces best. [Plum](https://arxiv.org/abs/2311.08364) explores related search methods for prompts.
 
-### 1. Cop-Outs & Unproven Ceilings
-- **N1 [cop-out]** `<component/premise>` — *Assumed ceiling:* <what we're settling for>. *Evidence gap:* <why this wall isn't proven>. *Push:* <concrete leap or route-around>.
+Normal allows up to 10 proposals and hard allows 16. Both start at T = 1. Max allows two 16-proposal passes starting at T = 4. These are internal ceilings. Stop early when the goal is verified.
 
-### 2. Anchor Inversion (Breaking Mode Collapse)
-- **Banned Anchor:** <the single biggest unchallenged assumption everyone is orbiting>
-- **Structural Rival (Axis: <State Ownership | Data Model | Topology | Radical Subtraction>):** <concrete alternative grounded in real repo/platform primitives>
-- **Honest Escape Valve:** <does the rival beat the original? If the original still wins, say so and name the 1 surgical upgrade to steal>
+Each pass explores for its first half. Two proposals without a new best quadruple the starting temperature until improvement or cooling. The second half cools geometrically from the starting temperature to 0.1, counting rejections too. At the end of proposal 16 on max, `current` resets to the overall `best`. Keep the seed and score history, change the premise for proposal 17 and start fresh with no stall penalty. A restart never discards the best result.
 
-### 3. Chaos Monkey Perturbations
-- **Unplugged `<dependency/layer/assumption>`:** <what broke unexpectedly (fragility) OR turned out to be unnecessary (fake constraint)>
+## Optional reporting
 
-### 4. Proofs to Unlock the Next Peak
-1. <Fastest concrete check or spike to separate real physics from fear>
-2. <Second check, if needed>
-
-### Verdict
-**<PUSH_HARDER | COOL_AND_SHIP>** — <1-2 sentence recommendation on the strongest coherent peak (no bland averaging)>
-```
-
----
-
-## Copy-Ready Standalone Subagent Brief
-
-Use this when delegating a read-only Annealer pass in any harness (outside `council`):
-
-```text
-Your Role: ANNEALER (Simulated Annealing, Chaos Monkey & Anti-Cop-Out)
-Read-only delegate. Do not edit files, commit, push, or spawn subagents.
-
-Repo / Workspace: <abs path>
-Scope: <plan, spec, problem statement, or diff>
-User Intent: <1-2 sentences capturing what the user actually wants>
-
-Mission:
-Operate with elevated temperature ("simulated annealing") on the user's behalf to break mode collapse and escape timid local minima—without trading validity for weirdness.
-
-1. Anti-Cop-Out Audit: Flag every unproven "too hard", "too risky", "not possible", or defensive workaround. Separate PROVEN hard walls (backed by code/spec/runtime evidence) from unproven caution. For proven walls, propose a route-around that preserves the user's real goal.
-2. Anchor Inversion: Name the single biggest unchallenged assumption in the current direction, explicitly BAN it, and construct one true structural rival across an orthogonal axis (state ownership, data model/algorithm, topology, or radical subtraction—never a cosmetic rename). Include an honest escape valve: if the original still wins, say so and name 1 surgical upgrade to steal.
-3. Chaos Monkey Perturbation: Mentally unplug key dependencies, layers, or "required" steps. Report both hidden fragilities and fake constraints that can be deleted outright.
-4. Grounded Cooling: Ground every leap in real repo/platform primitives and keep hard invariants intact. Never average incompatible designs into mush. End with 1-3 fast proofs/spikes that separate real physics from fear.
-
-Reply using the Full Annealing Report format (Cop-Outs, Anchor Inversion, Chaos Monkey, Proofs, Verdict: PUSH_HARDER | COOL_AND_SHIP).
-```
-
----
-
-## Worked Examples: Cosmetic Collapse vs. True Anchor Inversion
-
-### Example 1: Caching / Latency Bottleneck
-
-- **Shared premise:** *"This endpoint is slow because it runs 6 queries, so we need a caching layer."*
-- **Cosmetic collapse (bad):** Option A = Redis cache; Option B = in-memory LRU cache; Option C = CDN stale-while-revalidate. *(Three names for the same cache-invalidation tax.)*
-- **Anchor Inversion (good):** **Ban "caching" entirely.**
-  - *Structural rival (Data Model / Topology):* Replace the 6 sequential queries with 1 denormalized projection or single indexed join / materialized view updated on write.
-  - *Honest escape valve:* If write amplification proves too high on real query volume, keep the read cache—but **steal** the single-query batching so cache misses drop from 6 round-trips to 1.
-
-### Example 2: Complex Multi-Step Wizard UI
-
-- **Shared premise:** *"Users need to configure 12 settings before they can start, so let's build a 4-step onboarding wizard."*
-- **Cosmetic collapse (bad):** Option A = modal stepper; Option B = full-page wizard; Option C = collapsible accordion form.
-- **Anchor Inversion (good):** **Ban "configuring before starting."**
-  - *Structural rival (Radical Subtraction / State Ownership):* Infer 10 of 12 defaults from workspace context, drop the user straight into a live working workspace, and reveal the remaining 2 knobs inline only when first needed.
-  - *Chaos Monkey check:* Unplug each of the 12 fields—which ones actually crash the app if omitted vs. exist only out of habit?
-
-### Example 3: "Not Possible" Platform Constraint
-
-- **Shared premise:** *"The third-party API doesn't support webhooks, so real-time updates aren't possible."*
-- **Cop-out caught:** Treating *"no webhooks"* as *"real-time UX is impossible"* without checking polling limits, conditional ETags, or event proxies.
-- **Reframe around proven physics:** Accept that webhooks don't exist (proven wall), then test conditional `If-None-Match` polling on active views only (zero work when idle, near-real-time when watching) + optimistic local state updates on user-initiated writes.
+For a requested full Annealing Report, give the result and remaining risk first, then the premise challenged, the strongest rival, the decisive test and any unresolved proof. For a read-only delegate in an existing workflow, supply the objective, constraints, available evidence and effort along with this skill. Ask for verified findings separately from predictions. Ordinary replies need only the result and relevant evidence.

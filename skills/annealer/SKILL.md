@@ -1,100 +1,52 @@
 ---
 name: annealer
 description: >
-  Simulated-annealing, Chaos Monkey, and anti-cop-out skill for breaking AI mode collapse and
-  escaping timid local minima in design, architecture, exploration, and code review. Trigger BOTH
-  (1) ambiently during normal engineering, design, or planning work whenever you (or another agent)
-  are about to hedge or surrender with unproven ceilings ("too hard", "not possible", "too risky",
-  "too complex", "out of scope"), settle for a safe workaround, or present multiple options that
-  are cosmetic variants of the same shared assumption, AND (2) explicitly when the user asks to
-  "anneal" something, run the Annealer, challenge assumptions, push harder, break out of a local
-  minimum, run Anchor Inversion or Chaos Monkey perturbation, or test whether a goal is actually
-  possible. Skip for routine mechanical tasks (trivial bug fixes, formatting, straightforward config)
-  or after a constraint has already been proven hard with concrete evidence.
+  Find and verify a better way to achieve an objective when the user says
+  "anneal this", "go hard", "go harder", "even harder", "push harder",
+  "go max", "full delusion", "adamantium" or "mithril" effort, or challenges
+  a workaround or an assumed limit. Applies to features, fixes, reviews, plans,
+  prompts and skills. Also recognizes annealment, high-temperature
+  reviews, Anchor Inversion and Chaos Monkey. Use briefly inline when stuck on
+  an unproven "impossible" or offering cosmetic variations. An ordinary mention
+  of difficulty, heat or model settings alone doesn't trigger a pass.
 ---
 
 # Annealer
 
-Inject controlled temperature—simulated annealing, Chaos Monkey perturbation, and grounded "delusion"—to bounce problem-solving out of safe local minima toward the real global peak.
+Own the search. The user sets the outcome and can turn up effort. Keep the requested scope, permissions and answer format intact.
 
-Inspired by [`jubstack`'s `entropy-sweep`](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep) and extracted from [`tangstack`'s `council`](../council/SKILL.md) so it can run standalone, ambiently, or alongside any multi-agent review setup.
+## One dial
 
-## Why This Exists
+- **Normal** (default) — Identify the limiting factor. Test a materially different route against the strongest straightforward solution, or get stronger evidence if uncertainty is the bottleneck.
+- **Hard** — Reopen the framing. Work backward from the desired outcome without the supposed necessity. Give a promising alternative room to develop, then challenge the winner on a fresh case.
+- **Max** — Aim for the most ambitious feasible outcome. Imagine the main bottleneck gone. Change multiple assumptions together and develop the strongest long shot through its first serious objection. Then start over from a different premise, keeping the first winner as the benchmark. Test both against the original goal and the hardest realistic counterexample. Keep the simpler answer if it wins.
 
-Both LLMs and cautious engineering teams suffer **mode collapse**: greedily hill-climbing into the nearest familiar local minimum and rationalizing surrender (*"too risky"*, *"not possible"*, *"too complex"*, *"let's just add a workaround"*). Even when asked for "3 options," agents often produce **cosmetic collapse**—three different names wrapping the exact same underlying architecture or unchallenged premise.
+Named levels select directly. “Go harder” or “even harder” advances one step on the current task, **normal → hard → max**. At max, another push means try a fresh premise or a stronger test. Carry forward the goal, constraints, best result, evidence and failed attempts. A new objective starts at normal unless the user set a conversation default. “Back to normal” resets effort.
 
-The Annealer speaks on the user's behalf when exploring what is truly possible. It raises temperature just enough to escape local traps, separates **proven physics** from **unproven fear**, and then cools cleanly onto the strongest grounded direction.
+“Full delusion”, “max delusion”, “adamantium”, “mithril” or “to the moon” select max when used to request effort. Ignore these words in the subject matter. Older low, medium and high heat requests map to normal, hard and max. Never ask the user to tune the search. For an ambient trigger, check the suspect premise once and continue the task quietly.
 
-## Choosing a Gear
+## Work toward the outcome
 
-Pick the depth gear based on how the skill was triggered:
+1. **Define success.** Infer the observable result from the request. Preserve hard requirements. Separate them from assumptions about the implementation. Pick a check that could expose a plausible but wrong answer. If a metric is only a proxy, also check the actual outcome.
+2. **Establish a baseline.** Use the current result or the strongest straightforward attempt. Run the check when possible. Track the best supported candidate separately from the one currently being explored. A detour can change the next experiment without replacing the best.
+3. **Choose the next experiment from the evidence.** Ask what could most change the outcome. Generate a candidate, test it under comparable conditions and use the result to choose the next move. Run cheap discriminating tests before expensive work. Change tactics when progress stalls. Use the guidance below.
+4. **Deliver and verify.** Apply the strongest supported solution when implementation was requested. Keep reviews read-only. Check the result against the original objective and likely regressions. If it fails, use that evidence to continue. If the baseline wins, keep it.
 
-| Gear | When to Use | Behavior |
-| --- | --- | --- |
-| **Ambient Temperature Check** *(Auto-Triggered)* | You catch yourself (or a plan/peer agent) about to say *"not possible / too hard / too risky"* without proof, settling for a timid patch, or offering cosmetic-only alternatives. | Don't derail momentum. Run a crisp **3-line Temperature Check** before settling: name the unproven ceiling or shared premise, test or falsify it against real code/docs, and surface 1 concrete leap or route-around before proceeding. |
-| **Full Annealing Pass** *(On-Demand)* | Explicitly invoked (e.g., `/annealer`, *"anneal this"*, *"are we copping out?"*, *"break this open"*, *"challenge the premise"*), or exploring high-leverage design/architecture decisions. | Run all four moves below (solo or as a read-only delegate) and deliver a structured **Annealing Report** with structural rivals, chaos-test findings, and concrete proofs to unlock the next peak. |
+## Adapt the search privately
 
-## The Four Annealing Moves
+Spend extra effort where it buys the most evidence. When candidate solutions are cheap to check, automate the comparison and explore more of the space. If exhaustive search is practical, use it. When checks are expensive, choose the one that best separates the leading explanations. Let observed results overturn the initial strategy.
 
-### 1. Anti-Cop-Out Audit (Separate Physics from Fear)
+- **When evidence is weak**, improve the check before generating more ideas. Reproduce a bug, measure the user-visible path, or compare prompt outputs on the same inputs. Label predictions and walkthroughs honestly.
+- **When attempts keep failing the same way**, increase the size and variety of changes. Ban the shared assumption for one attempt (Anchor Inversion). Try a different owner, representation or sequence, or eliminate the step entirely. Compare rivals by what they predict or enable. Drop duplicates.
+- **When a promising change looks worse at first**, identify the follow-up it unlocks. Develop it separately while keeping the best safe. For a difficult search, try the linked changes together before dismissing the approach. Reserve time to evaluate the ordinary solution too. Abandon a detour if the enabling premise fails.
+- **When progress resumes**, focus on the strongest route and tighten acceptance. Try to disprove it by removing a dependency, reordering events or using an unseen input (Chaos Monkey). If that exposes another dead end, reopen the search from a different premise with the remaining effort.
 
-Hunt every premature surrender or defensive hedge—*"too complex"*, *"too risky"*, *"not supported"*, *"usually we don't"*, *"would require changing X"*.
+For repeatable scores, use the [measured search procedure](references/annealing-moves.md#measured-search) and optional [Python helper](scripts/anneal.py). For judgment calls, use the evidence above. Never manufacture scores or probabilities. The model's sampling settings stay unchanged.
 
-- **Enforce the Proof Standard:** A constraint is only a **proven hard wall** when backed by concrete evidence (`file:line`, spec/protocol limit, benchmark, runtime error, or explicit counterexample). Everything else is an **unproven ceiling**.
-- **When a ceiling is unproven:** Challenge it directly and propose the smallest concrete check or spike to test whether the wall is real.
-- **When a wall IS proven real:** Accept the physics immediately—never argue with reality—and **reframe to route around it** so you preserve the user's real goal instead of quietly downgrading it.
+## Stop on evidence
 
-### 2. Anchor Inversion (Break Mode Collapse)
+Stop when the objective is verified and more work is unlikely to change the result. For open-ended optimization, stop when further useful tests are exhausted or the available effort is spent. A higher setting never requires needless complexity, more output, or a fixed number of ideas. Respect time and cost limits. If a real blocker remains, explain the gap, the evidence and the smallest missing input. Never claim an unmet goal was achieved.
 
-1. **Spot cosmetic collapse:** Check whether the current proposal (or candidate options) all orbit one hidden premise.
-2. **Name and BAN the anchor:** Explicitly state the single biggest unchallenged assumption everyone is treating as fixed—and forbid it for one rival pass.
-3. **Build a true structural rival:** Propose an alternative across an **orthogonal axis**—not a rename or reskin:
-   - **State ownership** (who owns truth, push vs. pull, client vs. server, derived vs. stored)
-   - **Data model or algorithm** (different representation that makes the hard problem trivial)
-   - **Topology or boundary** (collapse a hop, invert control flow, move work to build/compile/edge time)
-   - **Radical subtraction** (delete the abstraction, layer, flag, or feature outright)
-4. **Apply the Honest Escape Valve:** Once a genuine structural rival exists, compare honestly. If the original direction still wins, say so clearly and name the **1 surgical upgrade to steal** from the rival.
+Lead with the requested result and the evidence that matters. Skip the search diary and settings unless asked. See [examples and optional reporting](references/annealing-moves.md) for calibration.
 
-### 3. Chaos Monkey Perturbation (Yank the Plug)
-
-Mentally unplug key dependencies, assumptions, layers, or "mandatory" constraints in the design or diff, and inspect both directions:
-
-- **Hidden fragility:** What breaks silently or catastrophically when a dependency is slow, missing, stale, or reordered?
-- **Fake constraints:** What "required" wrapper, config, migration step, abstraction, or workflow turns out to be completely unnecessary when you unplug it?
-
-### 4. Grounded Cooling (Never Trade Validity for Weirdness)
-
-High temperature ("delusion") is **not** hallucination, scope creep, or contrarian theater:
-
-- **Ground every leap** in real codebase/platform primitives and keep hard invariants intact so skeptical reviewers must engage seriously rather than dismiss the idea on sight.
-- **Never average incompatible designs** into a watered-down compromise. Pick the strongest coherent peak and **steal surgical upgrades** from rival proposals (park alternate bets separately).
-- **Name the unlocking proofs:** End every Full Annealing Pass with **1–3 concrete, fast proofs or spikes** that decisively separate real hard walls from fake constraints.
-
-## Ambient Workflow (Fast Inline Check)
-
-When auto-triggered during normal work—right before you write *"this isn't possible"* or settle for a defensive workaround:
-
-1. **Catch the hedge:** Identify the exact claim that lacks proof or the shared assumption locking you into a mediocre path.
-2. **Verify before surrendering:** Read the actual code/API/docs or run a 30-second check to see if the constraint is real.
-3. **Surface the check concisely (3 lines max):**
-   - **Ceiling / Premise challenged:** What looked fixed or "too hard".
-   - **Reality check:** Proven wall (with evidence) vs. fake constraint / route-around.
-   - **Move:** The higher-leverage path you're taking (or proposing to the user).
-
-## Guardrails (When to Cool Down)
-
-- **Don't manufacture heat.** If the current design already beats the inverted rival and has no unproven cop-outs, cool down and sign off cleanly.
-- **Don't confuse ambition with bloat.** Adding speculative abstractions or extra machinery is *not* escaping a local minimum; **radical subtraction** is often the boldest move.
-- **Don't override the user's explicit constraints.** If the user intentionally scoped something down for time or risk, respect that boundary unless you uncovered a surprising shortcut that makes the better path *cheaper* too.
-
-## Pairing with Multi-Agent Review
-
-`annealer` runs great solo with a single agent, and pairs naturally with adversarial verification:
-- Use [`council`](../council/SKILL.md) when you want an automated multi-agent loop pairing **Adversarial Reviewers** (fact-checking & falsification) against an **Annealer** (simulated annealing & anti-cop-out) across multiple models.
-- Or hand the copy-ready delegate prompt in [references/annealing-moves.md](references/annealing-moves.md) to any subagent in your own workflow.
-
-## References
-
-Load on demand for templates, delegate briefs, and worked examples:
-
-- [references/annealing-moves.md](references/annealing-moves.md) — Output templates (Ambient Check & Full Annealing Report), copy-ready standalone subagent brief, and worked examples of cosmetic collapse vs. true Anchor Inversion.
+Adapted from [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep) and [tangstack's council](../council/SKILL.md). Annealer works independently.

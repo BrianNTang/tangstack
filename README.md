@@ -12,9 +12,15 @@ Skills live under [`skills/`](./skills/) and are indexed here:
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| [`annealer`](./skills/annealer/SKILL.md) | Exploration & Anti-Cop-Out | Standalone simulated-annealing, Chaos Monkey, and anti-cop-out skill — triggers both ambiently (catching unproven *"too hard / not possible"* hedges inline) and on-demand (full Anchor Inversion, Chaos Monkey perturbation, and grounded peak-finding) to break mode collapse without a full council. |
+| [`annealer`](./skills/annealer/SKILL.md) | Exploration & Anti-Cop-Out | Finds and verifies a better route to your goal. Use normal, hard or max effort. Say “go harder” to step up. |
 | [`council`](./skills/council/SKILL.md) | Review & Deliberation | Multi-agent adversarial and simulated-annealing council for feature design, exploration, and code/PR reviews — enforces mandatory coverage of both **Adversarial Reviewers** (fact-checking, falsification, cross-examination) and **Annealers** (simulated annealing, Chaos Monkey perturbation, controlled delusion, Anchor Inversion, and anti-cop-out hill-climbing), looping until convergence. |
 | [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Ambient inline upskiller and full bidirectional translator between engineering and applied domains (UI/UX, art, game dev, finance, healthcare, etc.) — injects high-specificity domain terms as you build, surfaces unknown unknowns, and translates domain ↔ engineering impact both ways. |
+
+### Using Annealer
+
+Tell it the outcome you want. “Anneal this” starts at **normal** and tests the obvious approach against a serious alternative. Say **“go harder”** to move to **hard**, where it challenges the premise. Say it again for **max**, where it develops a long shot and then attacks the problem from a different direction.
+
+“Go max” or “full delusion” jumps straight to max. “Back to normal” resets effort. Annealer carries forward the evidence and checks the winner against your original goal.
 
 ## Install
 
