@@ -11,6 +11,8 @@ description: >
 
 Discover what the current framing misses about the experience itself. Understand the experience before proposing improvements. Look for valuable qualities at risk as well as problems.
 
+**Plus Ultra** — Reconstruct the critical moment from the evidence, then compare a contrasting episode and the strongest alternative interpretation. Keep inferred experience separate from testimony. Apply this on request or follow-up, including “United States of Smash” or “United States Smash”. Keep the current task, permissions, budget and approval conditions. Ignore mentions in the subject matter.
+
 ## Reconstruct an episode
 
 1. **Choose a person and a moment.** What are they trying to do, what has just happened, and what matters to them now? Keep distinct accounts separate. A newcomer and a returning expert may encounter the same event differently.

@@ -12,47 +12,44 @@ Skills live under [`skills/`](./skills/) and are indexed here:
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| [`summit`](./skills/summit/SKILL.md) | Review & Deliberation | Tests consequential decisions against evidence, explains reversals and requires independent challenge of the winning version before approval. |
-| [`council`](./skills/council/SKILL.md) | Compatibility | Forwards saved Council requests, scores and approval conditions to Summit. Requires `summit`. |
-| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Searches for a stronger alternative and tests it against the best straightforward solution. Works solo or within a Summit. |
-| [`adversary`](./skills/adversary/SKILL.md) | Falsification | Tries to break the strongest version of a claim, plan, or diff and verifies its own objections. |
-| [`empiricist`](./skills/empiricist/SKILL.md) | Investigation | Identifies the unknown most likely to change a decision and tests competing explanations against evidence. |
-| [`phenomenologist`](./skills/phenomenologist/SKILL.md) | Lived Experience | Reconstructs an experience from the person's perspective, separating testimony and observation from interpretation. |
-| [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Ambient inline upskiller and full bidirectional translator between engineering and applied domains (UI/UX, art, game dev, finance, healthcare, etc.) — injects high-specificity domain terms as you build, surfaces unknown unknowns, and translates domain ↔ engineering impact both ways. |
+| [`one-for-all`](./skills/one-for-all/SKILL.md) | Review & Deliberation | Coordinates independent investigations for high-stakes decisions and requires a non-author to challenge the exact winner. |
+| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Searches for a stronger alternative and tests it against the best straightforward solution. |
+| [`adversary`](./skills/adversary/SKILL.md) | Falsification | Tries to break a claim, plan or change and tests whether safeguards defeat the objection. |
+| [`empiricist`](./skills/empiricist/SKILL.md) | Investigation | Chooses and runs a check that could distinguish competing explanations. |
+| [`phenomenologist`](./skills/phenomenologist/SKILL.md) | Lived Experience | Reconstructs an experience from a person's perspective, separating testimony and observation from interpretation. |
+| [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Translates between engineering and domain language and checks the practical implications of a design choice. |
 
-### Convening the Summit
+### One For All
 
-**“Convene the Summit”** starts independent investigations into the questions most likely to change the decision. Every investigator is a generalist and can combine methods. The Summit adds agents or deepens an investigation when the expected discovery justifies the time and cost.
+> One For All. Plus Ultra. I want a nine.
 
-Approval requires at least two independent reasoning contexts. The coordinator can count by investigating independently before seeing other answers. Someone who did not propose or build the winner must challenge that exact version, including any replacement. The Summit announces its decision rule up front and reports what each investigation contributed.
+Each part works independently.
 
-| Say | Decision rule |
+| Say | What changes |
 | --- | --- |
-| “Convene the Summit” | The coordinator decides on the evidence and reports material dissent. |
-| “Unanimous Summit” | Every reviewer must explicitly approve the final version. |
-| “Summit 9” | Every reviewer must approve the final version **and** score it at least 9/10. |
+| **One For All** | Independent agents investigate the questions that could change the decision. The coordinator weighs the evidence and reports dissent. |
+| **Plus Ultra** | Use maximum effort on the active task. In One For All, develop a serious rival, investigate the biggest uncertainty and independently stress-test the winner on a fresh case. |
+| **Nine** or **9** | Every reviewer must explicitly approve the same final version and individually score it at least 9/10. The number sets a threshold, never a headcount. |
 
-**“Full Summit”** increases effort. Expect a stronger alternative, deeper investigation and a harder independent test of the winner. Combine it with any decision rule, including “Full Summit 9”.
+“One For All, review this PR” uses adaptive staffing. Approval requires at least two independent reasoning contexts and a challenge by someone who did not propose or build the exact winner. Any replacement needs its own challenge. Say “Unanimous One For All” for everyone's approval without a numeric minimum, or “Reconvene One For All” to revisit a decision with new evidence.
 
-**“Reconvene the Summit”** reopens a decision using the available record and new evidence. Compare predictions with actual outcomes to improve the next investigation. Lessons stay in the conversation unless you authorize saving them.
+### Plus Ultra
 
-### Migrating from Council
+Keep working on the same task and say **“Plus Ultra!”** to push the current method further. It preserves scope, budget, permissions and approval conditions. It never starts a panel or authorizes changes by itself. “United States of Smash” (also “United States Smash”) is another way to say it.
 
-Use `summit` for new requests. Saved `council` selections forward to Summit. If you install individual skills, install both `council` and `summit` to keep the old selector working.
+- **“Anneal this design.”** Start at normal. “Go harder” advances to hard, then Plus Ultra. “Go max”, “full delusion”, “adamantium” and “mithril” still jump to the top. “Back to normal” resets effort.
+- **“Adversary, Plus Ultra.”** Try the strongest counterexample against the actual safeguards.
+- **“Empiricist, Plus Ultra.”** Run a decisive check and test whether a rival explanation survives.
+- **“Phenomenologist, Plus Ultra.”** Compare the critical moment with a contrasting experience, separating observed behavior from inference.
+- **“Domain Bridge, Plus Ultra.”** Test the translation against a concrete example and counterexample.
 
-| Request | What happens |
-| --- | --- |
-| “Council, review this design” | The coordinator can recommend a choice despite dissent. A review alone authorizes no action. |
-| “Implement if Council signs off” | Every reviewer must approve the final version unless you explicitly accept coordinator judgment for that action. |
-| “Council 9” | As with “Summit 9”, every reviewer must approve the final version and score it at least 9/10. |
+### Saved requests
 
-Council required an Adversarial Reviewer and an Annealer. Summit chooses investigations as needed. Annealer continues as a standalone skill. Adversary, Empiricist and Phenomenologist are new standalone skills. You can use any of the four independently or request a particular method during Summit.
+Use `one-for-all` for new reviews. [`summit`](./skills/summit/SKILL.md) and [`council`](./skills/council/SKILL.md) are compatibility entries for the same workflow. If you install skills individually, install `one-for-all` alongside any saved selector you use.
 
-### Using Annealer
+“Full Summit 9” means “One For All, Plus Ultra, 9”. “Council 9” keeps its unanimous score requirement. Advisory Council requests use coordinator judgment with disclosed dissent. “Implement if Council signs off” still requires unanimous approval unless you explicitly accept coordinator judgment for that action.
 
-Tell it the outcome you want. “Anneal this” starts at **normal** and tests the obvious approach against a serious alternative. Say **“go harder”** to move to **hard**, where it challenges the premise. Say it again for **max**, where it develops a long shot and then attacks the problem from a different direction.
-
-“Go max” or “full delusion” jumps straight to max. “Back to normal” resets effort. Annealer carries forward the evidence and checks the winner against your original goal.
+The original Council required an Adversarial Reviewer and an Annealer. One For All chooses investigations as needed. Annealer, Adversary, Empiricist and Phenomenologist also work independently.
 
 ## Install
 

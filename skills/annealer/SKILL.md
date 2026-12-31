@@ -3,12 +3,14 @@ name: annealer
 description: >
   Find and verify a better way to achieve an objective when the user says
   "anneal this", "go hard", "go harder", "even harder", "push harder",
-  "go max", "full delusion", "adamantium" or "mithril" effort, or challenges
-  a workaround or an assumed limit. Applies to features, fixes, reviews, plans,
-  prompts and skills. Also recognizes annealment, high-temperature
-  reviews, Anchor Inversion and Chaos Monkey. Use briefly inline when stuck on
-  an unproven "impossible" or offering cosmetic variations. An ordinary mention
-  of difficulty, heat or model settings alone doesn't trigger a pass.
+  "Plus Ultra", "go max", "full delusion", "adamantium" or "mithril" to push
+  a search further, or challenges a workaround or an assumed limit.
+  Applies to features, fixes, reviews, plans, prompts and skills. Also
+  recognizes annealment, high-temperature reviews, Anchor Inversion and
+  Chaos Monkey. Use briefly inline when stuck on an unproven "impossible"
+  or offering cosmetic variations. Ignore mentions in fiction, quoted text
+  or model settings. Effort requests like “Plus Ultra!” and “United States
+  of Smash” keep the active method. Use Annealer for an unassigned search.
 ---
 
 # Annealer
@@ -19,11 +21,11 @@ Own the search. The user sets the outcome and can turn up effort. Keep the reque
 
 - **Normal** (default) — Identify the limiting factor. Test a materially different route against the strongest straightforward solution, or get stronger evidence if uncertainty is the bottleneck.
 - **Hard** — Reopen the framing. Work backward from the desired outcome without the supposed necessity. Give a promising alternative room to develop, then challenge the winner on a fresh case.
-- **Max** — Aim for the most ambitious feasible outcome. Imagine the main bottleneck gone. Change multiple assumptions together and develop the strongest long shot through its first serious objection. Then start over from a different premise, keeping the first winner as the benchmark. Test both against the original goal and the hardest realistic counterexample. Keep the simpler answer if it wins.
+- **Plus Ultra** — Aim for the most ambitious feasible outcome. Imagine the main bottleneck gone. Change multiple assumptions together and develop the strongest long shot through its first serious objection. Then start over from a different premise, keeping the first winner as the benchmark. Test both against the original goal and the hardest realistic counterexample. Keep the simpler answer if it wins.
 
-Named levels select directly. “Go harder” or “even harder” advances one step on the current task, **normal → hard → max**. At max, another push means try a fresh premise or a stronger test. Carry forward the goal, constraints, best result, evidence and failed attempts. A new objective starts at normal unless the user set a conversation default. “Back to normal” resets effort.
+Named levels select directly. “Go harder” or “even harder” advances one step on the current task, **normal → hard → Plus Ultra**. At Plus Ultra, another push means try a fresh premise or a stronger test. Carry forward the goal, constraints, best result, evidence and failed attempts. A new objective starts at normal unless the user set a conversation default. “Back to normal” resets effort.
 
-“Full delusion”, “max delusion”, “adamantium”, “mithril” or “to the moon” select max when used to request effort. Ignore these words in the subject matter. Older low, medium and high heat requests map to normal, hard and max. Never ask the user to tune the search. For an ambient trigger, check the suspect premise once and continue the task quietly.
+“Plus Ultra!” jumps directly to maximum effort. “Max”, “go max”, “full delusion”, “max delusion”, “adamantium”, “mithril”, “to the moon” and “United States of Smash” (also “United States Smash”) mean the same thing when used to request effort. Preserve all scope, permission, budget and approval limits. Ignore these words in the subject matter. Older low, medium and high heat requests map to normal, hard and Plus Ultra. Never ask the user to tune the search. For an ambient trigger, check the suspect premise once and continue the task quietly.
 
 ## Work toward the outcome
 
@@ -49,4 +51,4 @@ Stop when the objective is verified and more work is unlikely to change the resu
 
 Lead with the requested result and the evidence that matters. Skip the search diary and settings unless asked. See [examples and optional reporting](references/annealing-moves.md) for calibration.
 
-Adapted from [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep). Use Annealer independently or as an optional search method during [Summit](../summit/SKILL.md).
+Adapted from [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep). Use Annealer independently or as an optional search method during [One For All](../one-for-all/SKILL.md).

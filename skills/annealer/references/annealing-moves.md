@@ -6,9 +6,9 @@
 
 **Hard — “Go harder.”** If reordering corrupts storage, ask what would make an older write impossible to commit. Compare server-enforced revisions with serializing client writes. A second tab can bypass a single tab's queue. Try both the original reproduction and an independent two-tab test.
 
-**Max — “Go harder” again.** Suppose rejecting stale writes still loses legitimate edits. Imagine there were no overwrites. Try an append-only edit history, then address its storage cost with periodic snapshots. Start again from a different premise. Could a single current revision plus an unsynced local draft preserve both versions without a full history? Replay overlapping offline edits and reconnect in reverse order. Check for silent loss and unnecessary conflicts before choosing. Keep the simpler fix if it passes.
+**Plus Ultra — “Go harder” again.** Suppose rejecting stale writes still loses legitimate edits. Imagine there were no overwrites. Try an append-only edit history, then address its storage cost with periodic snapshots. Start again from a different premise. Could a single current revision plus an unsynced local draft preserve both versions without a full history? Replay overlapping offline edits and reconnect in reverse order. Check for silent loss and unnecessary conflicts before choosing. Keep the simpler fix if it passes.
 
-**Already at max.** Look for an untested failure such as a crash mid-replay. If there's no credible gap, report what held up. Never add a new subsystem just to demonstrate effort.
+**Already at Plus Ultra.** Look for an untested failure such as a crash mid-replay. If there's no credible gap, report what held up. Never add a new subsystem just to demonstrate effort.
 
 These are conditional examples. Only claim checks that actually ran.
 
@@ -45,9 +45,9 @@ After the two ties, the helper suggests changing the premise. With this seed, #3
 
 The [Metropolis rule](https://doi.org/10.1126/science.220.4598.671) accepts a loss of `d` units with probability `exp(-d/T)`. Improvements and ties advance current. Only a strict improvement replaces best. [Plum](https://arxiv.org/abs/2311.08364) explores related search methods for prompts.
 
-Normal allows up to 10 proposals and hard allows 16. Both start at T = 1. Max allows two 16-proposal passes starting at T = 4. These are internal ceilings. Stop early when the goal is verified.
+Normal allows up to 10 proposals and hard allows 16. Both start at T = 1. Plus Ultra allows two 16-proposal passes starting at T = 4. Pass `plus-ultra` or quoted `"Plus Ultra"` to the helper. The old `max` argument replays the same schedule. These are internal ceilings. Stop early when the goal is verified.
 
-Each pass explores for its first half. Two proposals without a new best quadruple the starting temperature until improvement or cooling. The second half cools geometrically from the starting temperature to 0.1, counting rejections too. At the end of proposal 16 on max, `current` resets to the overall `best`. Keep the seed and score history, change the premise for proposal 17 and start fresh with no stall penalty. A restart never discards the best result.
+Each pass explores for its first half. Two proposals without a new best quadruple the starting temperature until improvement or cooling. The second half cools geometrically from the starting temperature to 0.1, counting rejections too. At the end of proposal 16 on Plus Ultra, `current` resets to the overall `best`. Keep the seed and score history, change the premise for proposal 17 and start fresh with no stall penalty. A restart never discards the best result.
 
 ## Optional reporting
 

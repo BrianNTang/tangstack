@@ -1,4 +1,4 @@
-# Summit decision record
+# One For All decision record
 
 Keep the record proportional to the stakes. Use the same option and version IDs in the briefs, evidence, verdicts and final report.
 
@@ -20,13 +20,13 @@ Track one short entry per investigator per pass. Include the coordinator's own i
 Lead with the decision. Include every investigator, only rounds actually run, and a short contribution per investigator. Combine related evidence when attribution stays clear.
 
 ```markdown
-## Summit decision
+## One For All decision
 
 [Option and final version] — [approved, withheld, or provisional] under [active decision rule]. [Decisive reason and any unmet requirement.]
 
 **Independent challenge** — [Reviewer, exact target, failure case tested and result, or missing check.]
 
-**Full Summit** — [When requested, name the premise challenged, strongest rival, decisive uncertainty and any limits on the investigation.]
+**Plus Ultra** — [When requested, name the premise challenged, strongest rival, decisive uncertainty and any limits on the investigation.]
 
 | Investigator | Round 1 | Round 2 | Contribution |
 | --- | --- | --- | --- |
@@ -49,10 +49,10 @@ For a blocked decision, name the unmet condition, evidence on each side, and the
 
 Compare the prior prediction with the observed result and its source. Identify which investigation changed the action, which caught a failure or provided useful corroboration, and which added little. Note one adjustment worth testing next time. Keep unobserved outcomes open. A single successful decision cannot establish the optimal team size.
 
-When comparing strategies, hold the task, available evidence, tools and total budget comparable, including coordination and verification. Compare against a strong solo attempt and smaller independent teams. Repeat on fresh cases and judge outcomes without knowing the strategy when possible. Track consequential errors, missed alternatives, false blocks, cost and time. A solo benchmark cannot grant Summit approval.
+When comparing strategies, hold the task, available evidence, tools and total budget comparable, including coordination and verification. Compare against a strong solo attempt and smaller independent teams. Repeat on fresh cases and judge outcomes without knowing the strategy when possible. Track consequential errors, missed alternatives, false blocks, cost and time. A solo benchmark cannot grant One For All approval.
 
 When the model or tools change, retest the simplest one-sentence instruction with the same access. Remove one optional method at a time to see which failures return. Prefer the shorter version when it preserves outcomes, safeguards and cost across fresh tasks. Retain an optional skill for a demonstrated benefit or a durable user requirement. Recheck claims of redundancy on harder cases when both approaches hit the ceiling. Preserve independent review and explicit approval rules even when a solo model is equally accurate.
 
 ## PR description
 
-When a PR description update is authorized, place a compact **Summit review** section before the final attribution line. Include the reviewed revision, decision rule and outcome, independent challenge, round count, actual roster table, and outstanding blockers. Update the existing section in place, including a legacy Council review section, preserving unrelated content. Keep a review-only report in the thread.
+When a PR description update is authorized, place a compact **One For All review** section before the final attribution line. Include the reviewed revision, decision rule and outcome, independent challenge, round count, actual roster table, and outstanding blockers. Update the existing section in place, including a legacy Summit or Council review section, preserving unrelated content. Keep a review-only report in the thread.

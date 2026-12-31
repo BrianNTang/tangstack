@@ -6,11 +6,25 @@ import random
 import secrets
 
 BUDGETS = {"normal": 10, "hard": 16, "max": 32}
-ALIASES = {"low": "normal", "medium": "hard", "high": "max", "even-harder": "hard"}
+ALIASES = {
+    "low": "normal",
+    "medium": "hard",
+    "even-harder": "hard",
+    "high": "max",
+    "plus-ultra": "max",
+    "go-max": "max",
+    "full-delusion": "max",
+    "max-delusion": "max",
+    "adamantium": "max",
+    "mithril": "max",
+    "to-the-moon": "max",
+    "united-states-of-smash": "max",
+    "united-states-smash": "max",
+}
 
 
 def effort_name(value):
-    name = "-".join(value.lower().split())
+    name = "-".join(value.strip().lower().rstrip("!").split())
     return ALIASES.get(name, name)
 
 
@@ -40,7 +54,7 @@ def replay(effort, scores, seed):
     rng = random.Random(seed)
     current = best = 0
     for step, score in enumerate(scores[1:], 1):
-        # Max starts a second pass from the best result with a fresh stall count.
+        # Plus Ultra starts a second pass from the best result with a fresh stall count.
         length, offset = pass_position(effort, step)
         stalled = step - 1 - max(best, offset)
         temp = temperature(step - offset, length, stalled, start)
@@ -59,7 +73,10 @@ def replay(effort, scores, seed):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("effort", type=effort_name, choices=BUDGETS)
+    parser.add_argument(
+        "effort", type=effort_name, choices=BUDGETS,
+        metavar="{normal,hard,plus-ultra}", help="max remains an alias for Plus Ultra",
+    )
     parser.add_argument("baseline", type=float)
     parser.add_argument("proposals", type=float, nargs="+", help="in evaluation order")
     parser.add_argument("--seed", type=int, help="reuse the first seed for each new step")

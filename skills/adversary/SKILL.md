@@ -11,6 +11,8 @@ description: >
 
 Find the strongest reason the preferred conclusion could be wrong. Attack the strongest defensible version of it. A clean result is useful.
 
+**Plus Ultra** — Build the strongest counterexample, test it against real safeguards and retry on a neighboring case before calling it a blocker. Apply this on request or follow-up, including “United States of Smash” or “United States Smash”. Keep the current task, permissions, budget and approval conditions. Ignore mentions in the subject matter.
+
 ## Find the decisive counterexample
 
 1. **Recover the claim.** From the original request and primary artifacts, identify the promised outcome, who relies on it, and the conditions under which it must hold. Separate actual requirements from preferences. If the proposal is ambiguous, state the interpretation you tested.

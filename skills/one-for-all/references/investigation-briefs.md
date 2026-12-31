@@ -1,6 +1,6 @@
-# Summit investigation briefs
+# One For All investigation briefs
 
-Give each agent the shared brief and a concrete question. Choose the work from the problem. There are no predefined seats. Summit works on its own.
+Give each agent the shared brief and a concrete question. Choose the work from the problem. There are no predefined seats. One For All works on its own.
 
 ## Independent investigation
 
@@ -9,6 +9,8 @@ Give each agent the shared brief and a concrete question. Choose the work from t
 > Requirements and evidence — [hard constraints, relevant materials and exact versions where applicable].
 >
 > Decision rule — [coordinator judgment, unanimity, or unanimity plus individual threshold N/10].
+>
+> Effort — [specific investigation or stress test required for this pass, within the shared budget].
 >
 > Work read-only. No workspace edits, external changes, PR comments or further delegation. Run permitted checks. If a test needs changes, describe the setup and what its results would establish.
 >
@@ -33,7 +35,7 @@ For independent challenge, give a non-author the actual candidate and its requir
 
 ## Verdicts for all rounds
 
-Request a separate **approve** or **withhold** verdict on each option and version actually reviewed. For a scored Summit or code/PR review request the individual score out of 10 alongside the verdict. Ask for “no score” with a reason if unsupported. A discovery pass that did not see the winner cannot sign off on it. Supply the final version and collect any required reviews before approval.
+Request a separate **approve** or **withhold** verdict on each option and version actually reviewed. For a scored review or code/PR review, request the individual score out of 10 alongside the verdict. Ask for “no score” with a reason if unsupported. A discovery pass that did not see the winner cannot sign off on it. Supply the final version and collect any required reviews before approval.
 
 Reserve blockers for demonstrated violations. Distinguish missing proof from a defect. Flag consequential redundant tests. Avoid penalizing a narrow change solely for lacking a permanent test when direct evidence suffices.
 

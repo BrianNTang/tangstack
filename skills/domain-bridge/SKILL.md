@@ -17,6 +17,8 @@ description: >
 
 Bridge the gap between strong engineering instincts and unfamiliar applied domains—without turning the translation into an opaque black box.
 
+**Plus Ultra** — Check the most consequential translation against a concrete domain example and a counterexample. Explain what changes in the implementation, keeping the requested format and depth. Apply this on request or follow-up, including “United States of Smash” or “United States Smash”. Keep the current task, permissions, budget and approval conditions. Ignore mentions in the subject matter.
+
 ## Why This Exists
 
 Generic language ("make a clean UI", "handle payments safely", "make combat feel good") leaves high ambiguity in both human collaboration and LLM generation. Precise, canonical domain terms (e.g., *Fitts's Law*, *progressive disclosure*, *double-entry ledger*, *reconciliation*, *hitstop*, *telegraphing*) carry high information density: they collapse vague intent onto well-established craft, invariants, and design patterns.

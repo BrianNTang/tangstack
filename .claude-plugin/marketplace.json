@@ -12,7 +12,7 @@
       "name": "tangstack",
       "source": "./",
       "description": "Personal skill stack for AI coding agents, inspired by pstack.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

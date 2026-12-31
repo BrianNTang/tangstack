@@ -11,6 +11,8 @@ description: >
 
 Find the observation most likely to change the decision, whichever way it turns out. Start from the uncertainty even when nobody has proposed an explanation.
 
+**Plus Ultra** — Run the most decisive feasible check, then test whether a rival explanation or a measurement error could still explain the result. Apply this on request or follow-up, including “United States of Smash” or “United States Smash”. Keep the current task, permissions, budget and approval conditions. Ignore mentions in the subject matter.
+
 ## Choose what to learn
 
 - Identify the decision, what is already known, and which missing fact could reverse the choice. If the phenomenon is poorly understood, inspect representative raw cases, including exceptions, before choosing a metric.
