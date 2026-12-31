@@ -10,13 +10,17 @@ description: >
 
 # One For All
 
-Find the strongest defensible outcome for the user. Every agent is a generalist. Assign questions, let agents choose their methods, and spend additional effort where it could change the decision. **No one can independently certify their own proposal.**
+Search widely for ways to achieve the user's goal. The coordinator owns priorities and spending. A reviewer can withhold approval of an action without committing the team to repair it. **No one can independently certify their own proposal.**
 
 ## Frame the decision
 
-Identify the desired outcome, hard requirements, baseline, evidence of success, and available time, cost and tool limits. Give each candidate a stable identifier tied to an exact proposal, commit, or snapshot with content hashes for uncommitted work. Include the diff base and in-scope untracked files. Keep the target fixed during a round. Treat drift as a new version.
+Before delegating, capture the **North Star** in a few lines. Who needs what observable result, under what conditions and scale? What would be unacceptable? Distinguish user requirements, observed conditions, assumptions and exclusions. Name a realistic check that could expose a wrong answer even if the proposed tests pass. Carry this forward across handoffs. Change it only on new evidence or user direction, with reasons.
 
-Announce the active decision rule, any conditions on further action, the initial investigations and why they matter. Honor explicit requests for particular agents, models, methods or limits.
+Identify the next authorized action, its baseline, dependencies and required proof. Separate decisions only after checking shared state, delayed effects and explicit prerequisites. Never shrink a promise to escape a veto. If a secondary action fails, withhold it and advance independent work when safe.
+
+Set one proportional budget across coordination, investigations and verification. Honor user limits. If unspecified, choose a bounded initial investment and a review point before further spending. Reserve final verification. Track elapsed time, agent calls and available usage or cost across retries. Don't invent missing figures or reset the budget on a handoff.
+
+Announce the decision rule, conditions, initial questions and why they matter. Honor requested models, methods and limits. For named skills, require investigators to load and follow them and report actual use or unavailability.
 
 | Request | Decision rule |
 | --- | --- |
@@ -32,30 +36,38 @@ Preserve explicit conditions and numeric thresholds. If the user’s intended au
 
 - **Normal** — Adapt the investigation to the decision.
 - **Hard** — Challenge the framing and test a serious rival.
-- **Plus Ultra** — Develop a serious alternative that challenges the shared framing, pursue the most consequential remaining uncertainty and have an independent investigator stress the exact winner on a difficult fresh case. Explain any limits. This is maximum effort under any decision rule, with no fixed roster or round count.
+- **Plus Ultra** — Develop a serious alternative that challenges the shared framing, pursue the most consequential remaining uncertainty and have an independent investigator stress the exact winner on a difficult fresh case. Explain any limits. Spend the shared budget where stronger evidence could most improve the outcome. Depth can increase without expanding the promise.
 
 “Full One For All”, “Plus Ultra!” and “United States of Smash” (also “United States Smash”) select maximum effort, including as follow-ups. Ignore these phrases in quoted material or discussion of fiction. Continue the active task using the existing evidence. Keep its scope, permissions, budget and approval rule. Never start a panel from an effort phrase alone.
 
-## Allocate independent work
+## Explore
 
-- **Require at least two independent reasoning contexts for approval.** The coordinator can count if it conducts its own substantive investigation before seeing peer answers. Otherwise use separate delegates. A coordinator summarizing others, a new persona in the same conversation, or a repeated vote adds no independent context.
-- **Protect independence.** Give each investigator the original objective, constraints and relevant primary evidence without preferred conclusions or peer answers. Vary starting information where useful. For example, let one solve from the objective alone while another measures the baseline. Preserve a way to independently challenge the final candidate.
-- **Use the host's delegation tools.** Prefer capable, diverse models when available. Run independent work in parallel or in isolated batches as capacity permits. Disclose single-provider limitations. If independent delegation is unavailable, say so and ask before substituting a solo analysis. It cannot confer One For All approval.
-- **Track reviewers from the outset.** Count every participating investigator, including later additions and the coordinator if it performed an independent investigation. Never drop a reviewer to clear a gate. Use the [investigation briefs](references/investigation-briefs.md). Keep delegates read-only. Only the coordinator may make requested changes between rounds.
+- Use the host's tools. Require at least **two independent reasoning contexts** for approval. Prefer diverse capable models when available. Disclose single-provider limits. If independent delegation is unavailable, say so and ask before substituting solo analysis. Solo analysis cannot confer approval.
+- Assign questions by their effect on the decision. Add an investigator only for required independence or information worth the cost. Use the [briefs](references/investigation-briefs.md). Give investigators the outcome, operating conditions and primary evidence without preferred conclusions or peer answers. Keep them read-only. Only the coordinator may make requested changes between passes.
+- Track all participating reviewers from the outset. A coordinator counts only after substantive independent investigation before seeing peer answers. Repeated votes, personas and summaries add no independence. Never drop a reviewer to clear a gate.
+- Record the initial choice and decisive premise before reading peer conclusions. Compare the strongest simple baseline with serious alternatives on the same user-visible result. Test competing predictions directly when possible. If repairs repeat a failure, challenge the shared premise independently before another repair. Include removing or replacing the mechanism. Reuse existing evidence where sufficient.
 
-## Follow the evidence
+## Decide what deserves more work
 
-1. **Compare.** Record the initial choice and decisive premise before reading peer conclusions. Compare alternatives with the baseline under the same conditions. When a claim is computable, run a reproducible check and inspect whether it models the actual requirement. Test a case where plausible interpretations predict different outcomes. Otherwise seek direct observations or primary evidence. Agreement can hide a shared mistake.
-2. **Choose the next investigation.** Ask what it could discover, why the answer is still missing, which result would change the action, and whether another use of the budget would be better. Prefer a decisive check over another opinion. Deepen an existing investigation when context helps. Add a fresh one when independence, a distinct approach, or parallel work justifies its cost. Preserve enough budget for final review.
-3. **Challenge the exact winner.** Choose an independent investigator who did not propose or build that candidate. A coordinator who only synthesized peer findings is ineligible. Have the investigator try to break the winner against the original requirements. Get the failure case, check, evidence and limits. Reuse a qualifying challenge on this exact version. A challenge to a losing option never transfers. Repeat for any replacement, synthesis, revision or fallback lacking its own independent challenge. If no investigator qualifies, commission a fresh reviewer within budget or withhold approval.
-4. **Recheck what changed.** Tie each material reversal to a failed premise, new evidence or a corrected inference. Apply the same scrutiny to keeping the original choice. If a consequential conflict remains unresolved, say what would settle it and withhold any approval that depends on it. Revisit affected conclusions. For unanimity or scoring, obtain fresh verdicts and applicable scores from every reviewer on a new final version. Keep prior objections visible until addressed.
-5. **Stop** when further work cannot materially improve the decision or satisfy an outstanding requirement, or when available resources run out. Record what each pass changed, confirmed or left unresolved. Never spend rounds solely to persuade dissenters or inflate scores.
+For each objection, trace the trigger through safeguards to a consequence and affected requirement. What brings the trigger into this user's supported workflow? A reproduction proves possibility. Establish exposure separately. Keep rare, credible severe harms in scope. If exposure is unclear and consequential, seek the cheapest decisive observation. Flag ongoing harm promptly.
+
+Classify findings as **blocker** (a violated requirement or missing required proof for this action), **improvement** (worth doing now), **deferred** (revisit on a named change), or **outside scope** (requires unsupported conditions). Preserve dissent. A finding earns no automatic repair, new requirement or extra review.
+
+**Default to no further spending on a blocked secondary action.** Resume only if it is a current user deliverable, necessary for the next authorized outcome, or credible exposure requires action now. An earlier plan, a reviewer request, unused budget or a possible future use alone cannot renew it. Keep the veto and name what would reopen the question. If scope or exposure is uncertain, check that first. Continue independent work.
+
+Before another patch, delegation or round, record a short decision. Which remaining user outcome warrants the cost? What observation would change the action? Compare against delivering now and the best competing use of the same effort. State when to stop. If the answer is unchanged either way, redirect or finish. Apply this again on completion notices and handoffs.
+
+## Converge
+
+Freeze the requirements and identify each candidate by exact proposal, commit or manifest including the diff base and in-scope untracked files. Treat drift as a new version. Focus rechecks on prior objections, changes and affected dependencies. Reopen search for new evidence of a material failure or a more valuable route to the original goal. A request for novelty alone cannot justify another pass.
+
+Have a non-author independently challenge the exact winner on the original requirements. Get the case, check, evidence and limits. Reuse a qualifying challenge on that version. A coordinator who only synthesized findings is ineligible. Every replacement or revision needs its own challenge. For unanimity or scoring, collect fresh verdicts and required scores from every reviewer on that final version. Keep unresolved objections visible. Stop when settled. Never spend rounds to persuade dissenters or inflate scores.
 
 ## Decide and learn
 
 Withhold approval for a hard requirement violation, missing required proof or review, or an unmet decision rule. Without an independent challenge, mark the winner **provisional — not independently challenged**. State the missing check. Exhaustion of resources cannot grant approval. A reservation counts toward unanimity only with explicit approval of the current version without required changes. Never average, infer or invent scores.
 
-Use the [decision record](references/reporting-templates.md) to report the recommendation, evidence, dissent, uncertainty and reversal conditions. Respect the user's scope and approval conditions. A review alone authorizes no implementation or publication.
+Use the [decision record](references/reporting-templates.md) to report decisions, evidence, dissent, cost and reversal conditions. Compare predictions with observed outcomes. Carry forward what changed the decision and retire checks that add no value on fresh cases. Respect the user's scope and approval conditions. A review alone authorizes no implementation or publication.
 
 **Reconvene One For All** from the available record and new evidence. Check prior predictions against actual outcomes, reopen approval if its premises no longer hold, and direct the next investigation accordingly. Keep lessons in the conversation unless the user authorizes durable storage.
 

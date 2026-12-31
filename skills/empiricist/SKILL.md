@@ -21,6 +21,8 @@ Find the observation most likely to change the decision, whichever way it turns 
 
 ## Get the evidence
 
+If a failure is reproducible, ask separately whether its trigger occurs in the intended environment. Check the supported configuration, workflow or representative observations. A forced failure establishes possibility. A small sample with no failures can still leave a rare severe risk unresolved.
+
 Use the cheapest credible way to distinguish the explanations. Reproduce the observation, inspect primary records, compare matched cases, or run a bounded experiment. Use existing first-person reports when the question concerns experience. Carry out feasible checks within scope. Keep reviews read-only and respect restrictions on data, participants, cost, and external actions.
 
 For comparisons, match inputs, environment, and measurement boundaries. Check the baseline, missing cases, selection effects, and ordinary variability. Repeat noisy measurements when the variation could reverse the recommendation. For exploratory discoveries, try a fresh case before generalizing. Describe alternative explanations that the design cannot separate.
@@ -29,6 +31,6 @@ For comparisons, match inputs, environment, and measurement boundaries. Check th
 
 Report what you observed, how to reproduce or locate it, what it changes, and the most important limit. Separate observations from inference. Avoid causal claims that the comparison cannot support. If the experiment could not run, label it proposed and give the missing input and how different outcomes would change the decision.
 
-Stop when the choice is robust to the remaining uncertainty or further checks within scope cannot distinguish the alternatives. An inconclusive result can rule out a misleading test.
+Before another run, compare what you could learn with the next best use of the remaining effort. Stop when the choice is robust or no feasible check is likely to change it. An inconclusive result can rule out a misleading test.
 
 **Example.** A new editor reports faster undo. Check whether the timer stops at the click handler or when the restored document is ready to edit. Replay the same edits on both versions, include the first edit after undo, and check whether the apparent gain simply moved work to the next keystroke.

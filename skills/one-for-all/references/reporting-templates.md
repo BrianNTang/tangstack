@@ -4,25 +4,26 @@ Keep the record proportional to the stakes. Use the same option and version IDs 
 
 ## Between rounds
 
-Track one short entry per investigator per pass. Include the coordinator's own investigation if counted. Merge duplicate findings while preserving who independently confirmed them and who disagrees.
+Keep a short record across handoffs. Start with the user outcome, operating conditions, action, requirements, dependencies and proof of any claimed isolation. Retain budget used and remaining, including cumulative calls and time. Include metered tokens or cost only when available. Track one short entry per investigator per pass. Include the coordinator's own investigation if counted. Merge duplicate findings while preserving who independently confirmed them and who disagrees.
 
-| Round · investigator | Option and version | Question investigated | Evidence and limits | Decision impact and open question |
+| Round · investigator | Option and version | Question and method used | Evidence and limits | Decision impact and open question |
 | --- | --- | --- | --- | --- |
-| [round and author] | [exact target] | [what could change the choice?] | [source or check, result, counterevidence] | [changed, confirmed, or unchanged, and why] |
+| [round and author] | [exact target] | [question, named skill used or unavailable, if any] | [source or check, result, counterevidence] | [changed, confirmed, or unchanged, and why] |
 
 - Record who proposed the winner and who independently challenged that version. Keep earlier verdicts attached to their original targets. Mark superseded verdicts explicitly.
-- For each additional round record the trigger, why the investigation justified the cost, who joined or returned, and the outcome. Give follow-up investigators only the relevant entries and underlying evidence.
+- For each pass, record what was resolved, any risk introduced and what remains. For a blocker, link the trigger, consequence and failed requirement to the affected action. Keep missing proof separate.
+- Before another pass, compare a specific result that could change the action with delivering now or spending the same effort on the most valuable alternative. Record the stopping condition. A blocked action may stay withheld without further investment. For recurring failures, record the shared premise, independent alternative and decisive comparison. Give investigators only relevant entries and primary evidence.
 - Distinguish what someone reported, what was directly observed, what is inferred, and what remains unknown. Attribute rebuttals. If the coordinator overrules a material objection, preserve the dissent and explain why.
 - For a material change, capture the initial choice, decisive check and resulting choice. When outcomes arrive, count errors corrected and errors introduced separately. A check that confirmed a high-risk premise can be valuable even when the decision held.
 
 ## Thread report
 
-Lead with the decision. Include every investigator, only rounds actually run, and a short contribution per investigator. Combine related evidence when attribution stays clear.
+Lead with the decision for each independently assessed action. Include every investigator, only rounds actually run, and a short contribution per investigator. Combine related evidence when attribution stays clear.
 
 ```markdown
 ## One For All decision
 
-[Option and final version] — [approved, withheld, or provisional] under [active decision rule]. [Decisive reason and any unmet requirement.]
+[Action, option and final version] — [approved or withheld] under [active decision rule]. [Decisive reason, unmet requirements and any provisional recommendation.]
 
 **Independent challenge** — [Reviewer, exact target, failure case tested and result, or missing check.]
 
@@ -38,7 +39,7 @@ Lead with the decision. Include every investigator, only rounds actually run, an
 
 **Outcome to check** — [What observable result would confirm or undermine the recommendation, and when it can be checked.]
 
-**Next action** — [Authorized action, smallest missing check, or decision for the user.]
+**Next action** — [Deliver, redirect, investigate or stop. Include cumulative spend, what it bought, unresolved conditions and what would justify resuming.]
 ```
 
 Use “unavailable”, “no verdict”, or “no score” for missing requested input. Show both verdict and score when scoring applies. Qualify the evidence, for example “B2 · approve · 9/10 for design · experience untested”. Withhold if direct evidence was required. Never imply agreement from silence or transfer a verdict to a different version.

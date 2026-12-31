@@ -29,6 +29,6 @@ Discover what the current framing misses about the experience itself. Understand
 
 ## Return the consequential insight
 
-Describe the decisive moment, its evidence status, what the current framing overlooks, and how that changes the decision or what should be preserved. When evidence is thin, give a neutral question about a specific past episode that could distinguish interpretations. Keep reviews read-only. Do not contact people without authorization.
+Compare the current and proposed experiences in the same real task. What can the person now accomplish, trust or recover? If the change matters only in an imagined workflow, state what would establish its relevance. Include downstream harms the person cannot immediately perceive. Explain how the evidence changes the decision. When evidence is thin, give a neutral question about a specific past episode that could distinguish interpretations. Keep reviews read-only. Do not contact people without authorization.
 
 **Example.** After undo, the text returns but the comment panel stays closed. The visible text confirms part of the restoration. A writer may still feel responsible for checking every comment, or may consider the visible text sufficient. Ask “When the paragraph came back, what did you do next, and what were you looking for?” The answer could change what counts as a complete recovery.

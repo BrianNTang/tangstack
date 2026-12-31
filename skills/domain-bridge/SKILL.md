@@ -48,12 +48,14 @@ If the user's request is ambiguous, default to **Upspec** when they are designin
 
 ## Core Protocol (Glass-Box Rules)
 
+Start from the user's outcome, operating conditions and scale. Distinguish binding requirements and credible hazards from conventions that assume different users, volume or infrastructure. For a costly safeguard, explain when its absence would matter here. Flag uncertain assumptions and what would change the design. A useful analogy alone creates no requirement.
+
 Follow these rules in every gear and mode:
 
 1. **Never abstract the vocabulary away.** Do not silently apply expert concepts without naming them, and do not dump raw jargon without anchoring it. Make the translation layer visible.
 2. **Curate for leverage, not exhaustiveness.** Pick the **3–5 highest-leverage terms** in Lightweight Inline gear (or **5–8** in Full Bridge gear) for the immediate task. Put secondary concepts in a short "Go Deeper Later" list rather than overwhelming the user.
 3. **Anchor every term to an engineering mental model.** Explain *what it means* in plain language, *what it maps to* in software engineering (when an honest analogy exists), and *where the analogy breaks down* if that difference matters.
-4. **Surface unknown unknowns.** Call out the **1–2** (Inline) or **2–4** (Full) questions, constraints, or failure modes a domain expert would immediately ask about that a newcomer wouldn't know to bring up.
+4. **Surface consequential unknowns.** Raise only questions, constraints or failure modes that could change the recommendation. When none apply, proceed.
 5. **Prefer canonical terms over buzzwords.** Use real, established field vocabulary (laws, standards, named patterns, industry primitives) that practitioners actually use—never invent pretentious jargon.
 6. **Calibrate to the user's level.** Assume solid software/AI engineering fluency (skip explaining basic code concepts), and avoid re-explaining domain terms the user is already using fluently in the conversation.
 7. **Respect build momentum.**
@@ -68,7 +70,7 @@ When auto-triggered during an ordinary build/design request:
 
 1. **Apply & Name the Domain Lens (3–5 tight bullets)** — Right alongside your plan or implementation, list the specific domain concepts you are applying:
    - **Term** *(eng anchor)* → concrete decision it drives in this task.
-2. **Flag 1–2 Unknown Unknowns (only if high-stakes)** — Surface edge cases or domain invariants that aren't obvious from the prompt (and state the default you chose if you proceed directly).
+2. **Flag consequential unknowns when relevant** — Surface edge cases or domain invariants that aren't obvious from the prompt (and state the default you chose if you proceed directly).
 3. **Build / Design in the Same Turn** — Carry out the requested work using those exact principles so the user sees the terminology immediately reflected in the artifact.
 
 ### Mode 1: Full Upspec (Vision → Domain-Precise Brief)
@@ -77,7 +79,7 @@ When auto-triggered during an ordinary build/design request:
 2. **Surface the Domain Vocabulary Bridge** (5–8 high-leverage terms/laws/patterns tailored to this exact task):
    - **Term** — Plain meaning + engineering anchor.
    - **What it unlocks here** — The specific ambiguity it resolves or generic mistake it prevents in this project.
-3. **Flag the Unknown Unknowns** — 2–4 questions, edge cases, or trade-offs a domain SME would immediately check.
+3. **Flag consequential unknowns** — Include only trade-offs or risks that apply here.
 4. **Produce the High-Specificity Brief** — Rewrite the user's vision into a concrete, domain-accurate prompt/spec using the newly introduced terms (bolding key terms so the user sees them in action).
 5. **Highlight 2–3 Power Terms to Keep** — The highest-ROI words from this session that will repeatedly level up future work in this field.
 

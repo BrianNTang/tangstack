@@ -31,7 +31,7 @@ Use Maximum Effort for a new objective, standalone or inside One For All, unless
 
 1. **Define success.** Infer the observable result from the request. Preserve hard requirements. Separate them from assumptions about the implementation. Pick a check that could expose a plausible but wrong answer. If a metric is only a proxy, also check the actual outcome.
 2. **Establish a baseline.** Use the current result or the strongest straightforward attempt. Run the check when possible. Track the best supported candidate separately from the one currently being explored. A detour can change the next experiment without replacing the best.
-3. **Choose the next experiment from the evidence.** Ask what could most change the outcome. Generate a candidate, test it under comparable conditions and use the result to choose the next move. Run cheap discriminating tests before expensive work. Change tactics when progress stalls. Use the guidance below.
+3. **Choose the next experiment from the evidence.** Compare the next experiment with the best other use of that effort, including delivery. Spend on a consequential uncertainty or a promising alternative, even one that initially performs worse. Predict what would change your choice, test under comparable conditions and update from the result. Prefer cheap discriminating tests first.
 4. **Deliver and verify.** Apply the strongest supported solution when implementation was requested. Keep reviews read-only. Check the result against the original objective and likely regressions. If it fails, use that evidence to continue. If the baseline wins, keep it.
 
 ## Adapt the search privately
@@ -46,6 +46,8 @@ Spend extra effort where it buys the most evidence. When candidate solutions are
 For repeatable scores, use the [measured search procedure](references/annealing-moves.md#measured-search) and optional [Python helper](scripts/anneal.py). For judgment calls, use the evidence above. Never manufacture scores or probabilities. The model's sampling settings stay unchanged.
 
 ## Stop on evidence
+
+When a detour keeps improving a component, test whether those gains reach the user at the intended scale. If they do not, redirect effort. A blocked component may stay withheld while independent work advances. Count search and verification against the same budget, including delegated work.
 
 Stop when the objective is verified and more work is unlikely to change the result. For open-ended optimization, stop when further useful tests are exhausted or the available effort is spent. A higher setting never requires needless complexity, more output, or a fixed number of ideas. Respect time and cost limits. If a real blocker remains, explain the gap, the evidence and the smallest missing input. Never claim an unmet goal was achieved.
 

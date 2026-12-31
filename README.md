@@ -12,12 +12,12 @@ Skills live under [`skills/`](./skills/) and are indexed here:
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| [`one-for-all`](./skills/one-for-all/SKILL.md) | Review & Deliberation | Coordinates independent investigations for high-stakes decisions and requires a non-author to challenge the exact winner. |
-| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Starts at Maximum Effort, tests competing approaches and checks the winner against a fresh case. |
-| [`adversary`](./skills/adversary/SKILL.md) | Falsification | Tries to break a claim, plan or change and tests whether safeguards defeat the objection. |
-| [`empiricist`](./skills/empiricist/SKILL.md) | Investigation | Chooses and runs a check that could distinguish competing explanations. |
-| [`phenomenologist`](./skills/phenomenologist/SKILL.md) | Lived Experience | Reconstructs an experience from a person's perspective, separating testimony and observation from interpretation. |
-| [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Translates between engineering and domain language and checks the practical implications of a design choice. |
+| [`one-for-all`](./skills/one-for-all/SKILL.md) | Review & Deliberation | Coordinates independent review around the user’s outcome and decides which findings justify more work. |
+| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Searches broadly at Maximum Effort, then checks whether improvements reach the user. |
+| [`adversary`](./skills/adversary/SKILL.md) | Falsification | Tests counterexamples and distinguishes a possible failure from actual exposure. |
+| [`empiricist`](./skills/empiricist/SKILL.md) | Investigation | Measures what could change the decision under representative conditions. |
+| [`phenomenologist`](./skills/phenomenologist/SKILL.md) | Lived Experience | Reconstructs what people experience, including whether the proposed change would matter to them. |
+| [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Translates domain knowledge into requirements suited to the user’s workflow and scale. |
 
 ### One For All
 
@@ -32,6 +32,10 @@ Each part works independently.
 | **Nine** or **9** | Every reviewer must explicitly approve the same final version and individually score it at least 9/10. The number sets a threshold, never a headcount. |
 
 “One For All, review this PR” uses adaptive staffing. Approval requires at least two independent reasoning contexts and a challenge by someone who did not propose or build the exact winner. Any replacement needs its own challenge. Say “Unanimous One For All” for everyone's approval without a numeric minimum, or “Reconvene One For All” to revisit a decision with new evidence.
+
+**How effort is allocated.** The coordinator keeps the user’s goal, operating conditions and shared budget visible across handoffs. Explore unconventional solutions freely. Before paying for another round, compare what it could change with delivering now or working on a more important uncertainty. A withheld approval stays withheld. Independent work can proceed when its own conditions are met.
+
+See [how to replay a review decision](docs/review-replay.md) when changing the coordination policy.
 
 ### Plus Ultra
 
