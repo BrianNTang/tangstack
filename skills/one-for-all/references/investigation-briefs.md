@@ -20,7 +20,7 @@ Give each agent the shared brief and a concrete question. Choose the work from t
 
 Use any combination of methods, including approaches outside the catalog. When installed, these standalone skills can help an investigator:
 
-- [Annealer](../../annealer/SKILL.md) explores a structurally different route and compares it with the best ordinary approach.
+- [Annealer](../../annealer/SKILL.md) searches for stronger alternatives at Maximum Effort by default. For Plus Ultra, ask it to find and close a gap between the original checks and the user’s goal.
 - [Adversary](../../adversary/SKILL.md) constructs a consequential counterexample and checks whether safeguards defeat it.
 - [Empiricist](../../empiricist/SKILL.md) finds an observation that distinguishes competing explanations.
 - [Phenomenologist](../../phenomenologist/SKILL.md) reconstructs what a person could perceive, expect and control as an episode unfolds.

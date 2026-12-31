@@ -3,8 +3,9 @@ name: annealer
 description: >
   Find and verify a better way to achieve an objective when the user says
   "anneal this", "go hard", "go harder", "even harder", "push harder",
-  "Plus Ultra", "go max", "full delusion", "adamantium" or "mithril" to push
-  a search further, or challenges a workaround or an assumed limit.
+  "Plus Ultra", "maximum effort", "go max", "full delusion", "adamantium"
+  or "mithril" to push a search further, or challenges a workaround or an
+  assumed limit.
   Applies to features, fixes, reviews, plans, prompts and skills. Also
   recognizes annealment, high-temperature reviews, Anchor Inversion and
   Chaos Monkey. Use briefly inline when stuck on an unproven "impossible"
@@ -17,15 +18,14 @@ description: >
 
 Own the search. The user sets the outcome and can turn up effort. Keep the requested scope, permissions and answer format intact.
 
-## One dial
+## Two modes
 
-- **Normal** (default) — Identify the limiting factor. Test a materially different route against the strongest straightforward solution, or get stronger evidence if uncertainty is the bottleneck.
-- **Hard** — Reopen the framing. Work backward from the desired outcome without the supposed necessity. Give a promising alternative room to develop, then challenge the winner on a fresh case.
-- **Plus Ultra** — Aim for the most ambitious feasible outcome. Imagine the main bottleneck gone. Change multiple assumptions together and develop the strongest long shot through its first serious objection. Then start over from a different premise, keeping the first winner as the benchmark. Test both against the original goal and the hardest realistic counterexample. Keep the simpler answer if it wins.
+- **Maximum Effort** (default) — Find the limiting assumption. Develop the strongest feasible alternative as if that limit were gone, working through its first serious objection. Try linked changes together if one unlocks the other. Start again from a different premise, keeping the first winner as the benchmark. Compare both with the strongest straightforward solution on the original goal and a difficult fresh case. Keep the simpler answer if it wins.
+- **Plus Ultra** — Take the Maximum Effort winner and ask what the original checks would miss, even with a perfect score. Look for a failure the user would feel or a better outcome the checks cannot reward. Design a realistic test for that gap before proposing another solution. Run it against the winner. If it exposes a gap, pursue a route that removes the cause and recheck the original goal as well as the new case. If the winner holds, keep it and report what the extra test established.
 
-Named levels select directly. “Go harder” or “even harder” advances one step on the current task, **normal → hard → Plus Ultra**. At Plus Ultra, another push means try a fresh premise or a stronger test. Carry forward the goal, constraints, best result, evidence and failed attempts. A new objective starts at normal unless the user set a conversation default. “Back to normal” resets effort.
+Use Maximum Effort for a new objective, standalone or inside One For All, unless Plus Ultra is requested. Stay within the assignment's scope, permissions, budget and approval rules. For an incidental trigger, focus the search on the suspect premise and continue the task quietly.
 
-“Plus Ultra!” jumps directly to maximum effort. “Max”, “go max”, “full delusion”, “max delusion”, “adamantium”, “mithril”, “to the moon” and “United States of Smash” (also “United States Smash”) mean the same thing when used to request effort. Preserve all scope, permission, budget and approval limits. Ignore these words in the subject matter. Older low, medium and high heat requests map to normal, hard and Plus Ultra. Never ask the user to tune the search. For an ambient trigger, check the suspect premise once and continue the task quietly.
+“Max”, “go max” and “maximum effort” select Maximum Effort. “Go harder”, “even harder” or “push harder” go straight to Plus Ultra, as do “full delusion”, “max delusion”, “adamantium”, “mithril”, “to the moon” and “United States of Smash” (also “United States Smash”). Ignore these phrases in the subject matter. Carry forward the goal, best result, evidence and failed attempts. A further push at Plus Ultra targets a different credible failure or stronger evidence. Skip work already verified. Never ask the user to tune the search.
 
 ## Work toward the outcome
 

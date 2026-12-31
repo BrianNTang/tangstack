@@ -13,7 +13,7 @@ Skills live under [`skills/`](./skills/) and are indexed here:
 | Skill | Category | Description |
 | --- | --- | --- |
 | [`one-for-all`](./skills/one-for-all/SKILL.md) | Review & Deliberation | Coordinates independent investigations for high-stakes decisions and requires a non-author to challenge the exact winner. |
-| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Searches for a stronger alternative and tests it against the best straightforward solution. |
+| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Starts at Maximum Effort, tests competing approaches and checks the winner against a fresh case. |
 | [`adversary`](./skills/adversary/SKILL.md) | Falsification | Tries to break a claim, plan or change and tests whether safeguards defeat the objection. |
 | [`empiricist`](./skills/empiricist/SKILL.md) | Investigation | Chooses and runs a check that could distinguish competing explanations. |
 | [`phenomenologist`](./skills/phenomenologist/SKILL.md) | Lived Experience | Reconstructs an experience from a person's perspective, separating testimony and observation from interpretation. |
@@ -28,7 +28,7 @@ Each part works independently.
 | Say | What changes |
 | --- | --- |
 | **One For All** | Independent agents investigate the questions that could change the decision. The coordinator weighs the evidence and reports dissent. |
-| **Plus Ultra** | Use maximum effort on the active task. In One For All, develop a serious rival, investigate the biggest uncertainty and independently stress-test the winner on a fresh case. |
+| **Plus Ultra** | Push the active method beyond its default search. In One For All, develop a serious rival, investigate the biggest uncertainty and independently stress-test the winner on a fresh case. |
 | **Nine** or **9** | Every reviewer must explicitly approve the same final version and individually score it at least 9/10. The number sets a threshold, never a headcount. |
 
 “One For All, review this PR” uses adaptive staffing. Approval requires at least two independent reasoning contexts and a challenge by someone who did not propose or build the exact winner. Any replacement needs its own challenge. Say “Unanimous One For All” for everyone's approval without a numeric minimum, or “Reconvene One For All” to revisit a decision with new evidence.
@@ -37,7 +37,7 @@ Each part works independently.
 
 Keep working on the same task and say **“Plus Ultra!”** to push the current method further. It preserves scope, budget, permissions and approval conditions. It never starts a panel or authorizes changes by itself. “United States of Smash” (also “United States Smash”) is another way to say it.
 
-- **“Anneal this design.”** Start at normal. “Go harder” advances to hard, then Plus Ultra. “Go max”, “full delusion”, “adamantium” and “mithril” still jump to the top. “Back to normal” resets effort.
+- **“Anneal this design.”** Start at **Maximum Effort**. “Go harder” goes straight to **Plus Ultra**. Test how the winner could pass every original check and still fail the user. “Go max” returns to Maximum Effort.
 - **“Adversary, Plus Ultra.”** Try the strongest counterexample against the actual safeguards.
 - **“Empiricist, Plus Ultra.”** Run a decisive check and test whether a rival explanation survives.
 - **“Phenomenologist, Plus Ultra.”** Compare the critical moment with a contrasting experience, separating observed behavior from inference.

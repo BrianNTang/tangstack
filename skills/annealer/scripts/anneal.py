@@ -5,21 +5,21 @@ import math
 import random
 import secrets
 
-BUDGETS = {"normal": 10, "hard": 16, "max": 32}
+PASS_LENGTH = 16
+BUDGETS = {"max": 2 * PASS_LENGTH, "plus-ultra": 3 * PASS_LENGTH}
 ALIASES = {
-    "low": "normal",
-    "medium": "hard",
-    "even-harder": "hard",
-    "high": "max",
-    "plus-ultra": "max",
+    "maximum-effort": "max",
     "go-max": "max",
-    "full-delusion": "max",
-    "max-delusion": "max",
-    "adamantium": "max",
-    "mithril": "max",
-    "to-the-moon": "max",
-    "united-states-of-smash": "max",
-    "united-states-smash": "max",
+    "go-harder": "plus-ultra",
+    "even-harder": "plus-ultra",
+    "push-harder": "plus-ultra",
+    "full-delusion": "plus-ultra",
+    "max-delusion": "plus-ultra",
+    "adamantium": "plus-ultra",
+    "mithril": "plus-ultra",
+    "to-the-moon": "plus-ultra",
+    "united-states-of-smash": "plus-ultra",
+    "united-states-smash": "plus-ultra",
 }
 
 
@@ -28,24 +28,18 @@ def effort_name(value):
     return ALIASES.get(name, name)
 
 
-def pass_position(effort, step):
-    length = BUDGETS[effort] // 2 if effort == "max" else BUDGETS[effort]
-    offset = length if step > length else 0
-    return length, offset
-
-
-def temperature(step, length, stalled, start=1.0):
+def temperature(step, stalled):
     """Explore until halfway through a pass, then cool geometrically to 0.1."""
-    halfway = length // 2
+    start = 4.0
+    halfway = PASS_LENGTH // 2
     if step <= halfway:
         return start * (4.0 if stalled >= 2 else 1.0)
-    return start * (0.1 / start) ** ((step - halfway) / (length - halfway))
+    return start * (0.1 / start) ** ((step - halfway) / (PASS_LENGTH - halfway))
 
 
 def replay(effort, scores, seed):
     effort = effort_name(effort)
     budget = BUDGETS[effort]
-    start = 4.0 if effort == "max" else 1.0
     if not 1 <= len(scores) <= budget + 1:
         raise ValueError(f"provide a baseline and at most {budget} proposals")
     if not all(map(math.isfinite, scores)):
@@ -54,10 +48,10 @@ def replay(effort, scores, seed):
     rng = random.Random(seed)
     current = best = 0
     for step, score in enumerate(scores[1:], 1):
-        # Plus Ultra starts a second pass from the best result with a fresh stall count.
-        length, offset = pass_position(effort, step)
+        # Each pass starts from the best result with a fresh stall count.
+        offset = (step - 1) // PASS_LENGTH * PASS_LENGTH
         stalled = step - 1 - max(best, offset)
-        temp = temperature(step - offset, length, stalled, start)
+        temp = temperature(step - offset, stalled)
         delta = score - scores[current]
         probability = math.exp(min(0.0, delta) / temp)
         draw = rng.random()
@@ -66,26 +60,36 @@ def replay(effort, scores, seed):
             current = step
             if score > scores[best]:
                 best = step
-        if step == length and step < budget:
+        if step % PASS_LENGTH == 0 and step < budget:
             current = best
         yield step, temp, probability, draw, accepted, current, best
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "effort", type=effort_name, choices=BUDGETS,
-        metavar="{normal,hard,plus-ultra}", help="max remains an alias for Plus Ultra",
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        usage="%(prog)s [max|plus-ultra] baseline proposal [proposal ...] [--seed SEED]",
     )
-    parser.add_argument("baseline", type=float)
-    parser.add_argument("proposals", type=float, nargs="+", help="in evaluation order")
+    parser.add_argument(
+        "inputs", nargs="+", help="optional effort (default max), baseline and proposals in evaluation order",
+    )
     parser.add_argument("--seed", type=int, help="reuse the first seed for each new step")
     args = parser.parse_args()
-    scores = [args.baseline, *args.proposals]
-    budget = BUDGETS[args.effort]
+    effort = effort_name(args.inputs[0])
+    if effort in BUDGETS:
+        args.inputs.pop(0)
+    else:
+        effort = "max"
+    try:
+        scores = list(map(float, args.inputs))
+    except ValueError:
+        parser.error("expected optional max or plus-ultra followed by numeric scores")
+    if len(scores) < 2:
+        parser.error("provide a baseline and at least one proposal")
+    budget = BUDGETS[effort]
     seed = args.seed if args.seed is not None else secrets.randbits(32)
     try:
-        rows = list(replay(args.effort, scores, seed))
+        rows = list(replay(effort, scores, seed))
     except ValueError as error:
         parser.error(str(error))
 
@@ -94,12 +98,14 @@ def main():
         decision = "accept" if accepted else "reject"
         print(f"#{step} T={temp:.4g} p={prob:.5g} draw={draw:.5g} {decision} "
               f"current=#{current} best=#{best}")
-    length, offset = pass_position(args.effort, step)
+    position = step % PASS_LENGTH
     if step == budget:
         print(f"Budget reached. Verify #{best} against the original objective.")
-    elif step == length:
+    elif step == 2 * PASS_LENGTH:
+        print(f"Test #{best} for a missed failure before proposing another change.")
+    elif position == 0:
         print(f"Restart from #{best}. Test a different premise against the same goal.")
-    elif step - max(best, offset) == 2 and step - offset < length // 2:
+    elif min(step - best, position) == 2 and position < PASS_LENGTH // 2:
         print("No new best in two proposals. Try a different premise next.")
 
 
