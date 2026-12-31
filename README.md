@@ -12,9 +12,41 @@ Skills live under [`skills/`](./skills/) and are indexed here:
 
 | Skill | Category | Description |
 | --- | --- | --- |
-| [`annealer`](./skills/annealer/SKILL.md) | Exploration & Anti-Cop-Out | Finds and verifies a better route to your goal. Use normal, hard or max effort. Say “go harder” to step up. |
-| [`council`](./skills/council/SKILL.md) | Review & Deliberation | Multi-agent adversarial and simulated-annealing council for feature design, exploration, and code/PR reviews — enforces mandatory coverage of both **Adversarial Reviewers** (fact-checking, falsification, cross-examination) and **Annealers** (simulated annealing, Chaos Monkey perturbation, controlled delusion, Anchor Inversion, and anti-cop-out hill-climbing), looping until convergence. |
+| [`summit`](./skills/summit/SKILL.md) | Review & Deliberation | Tests consequential decisions against evidence, explains reversals and requires independent challenge of the winning version before approval. |
+| [`council`](./skills/council/SKILL.md) | Compatibility | Forwards saved Council requests, scores and approval conditions to Summit. Requires `summit`. |
+| [`annealer`](./skills/annealer/SKILL.md) | Exploration | Searches for a stronger alternative and tests it against the best straightforward solution. Works solo or within a Summit. |
+| [`adversary`](./skills/adversary/SKILL.md) | Falsification | Tries to break the strongest version of a claim, plan, or diff and verifies its own objections. |
+| [`empiricist`](./skills/empiricist/SKILL.md) | Investigation | Identifies the unknown most likely to change a decision and tests competing explanations against evidence. |
+| [`phenomenologist`](./skills/phenomenologist/SKILL.md) | Lived Experience | Reconstructs an experience from the person's perspective, separating testimony and observation from interpretation. |
 | [`domain-bridge`](./skills/domain-bridge/SKILL.md) | Translation & Upskilling | Ambient inline upskiller and full bidirectional translator between engineering and applied domains (UI/UX, art, game dev, finance, healthcare, etc.) — injects high-specificity domain terms as you build, surfaces unknown unknowns, and translates domain ↔ engineering impact both ways. |
+
+### Convening the Summit
+
+**“Convene the Summit”** starts independent investigations into the questions most likely to change the decision. Every investigator is a generalist and can combine methods. The Summit adds agents or deepens an investigation when the expected discovery justifies the time and cost.
+
+Approval requires at least two independent reasoning contexts. The coordinator can count by investigating independently before seeing other answers. Someone who did not propose or build the winner must challenge that exact version, including any replacement. The Summit announces its decision rule up front and reports what each investigation contributed.
+
+| Say | Decision rule |
+| --- | --- |
+| “Convene the Summit” | The coordinator decides on the evidence and reports material dissent. |
+| “Unanimous Summit” | Every reviewer must explicitly approve the final version. |
+| “Summit 9” | Every reviewer must approve the final version **and** score it at least 9/10. |
+
+**“Full Summit”** increases effort. Expect a stronger alternative, deeper investigation and a harder independent test of the winner. Combine it with any decision rule, including “Full Summit 9”.
+
+**“Reconvene the Summit”** reopens a decision using the available record and new evidence. Compare predictions with actual outcomes to improve the next investigation. Lessons stay in the conversation unless you authorize saving them.
+
+### Migrating from Council
+
+Use `summit` for new requests. Saved `council` selections forward to Summit. If you install individual skills, install both `council` and `summit` to keep the old selector working.
+
+| Request | What happens |
+| --- | --- |
+| “Council, review this design” | The coordinator can recommend a choice despite dissent. A review alone authorizes no action. |
+| “Implement if Council signs off” | Every reviewer must approve the final version unless you explicitly accept coordinator judgment for that action. |
+| “Council 9” | As with “Summit 9”, every reviewer must approve the final version and score it at least 9/10. |
+
+Council required an Adversarial Reviewer and an Annealer. Summit chooses investigations as needed. Annealer continues as a standalone skill. Adversary, Empiricist and Phenomenologist are new standalone skills. You can use any of the four independently or request a particular method during Summit.
 
 ### Using Annealer
 

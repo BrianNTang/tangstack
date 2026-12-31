@@ -49,4 +49,4 @@ Stop when the objective is verified and more work is unlikely to change the resu
 
 Lead with the requested result and the evidence that matters. Skip the search diary and settings unless asked. See [examples and optional reporting](references/annealing-moves.md) for calibration.
 
-Adapted from [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep) and [tangstack's council](../council/SKILL.md). Annealer works independently.
+Adapted from [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep). Use Annealer independently or as an optional search method during [Summit](../summit/SKILL.md).
