@@ -43,14 +43,6 @@ Keep working on the same task and say **“Plus Ultra!”** to push the current 
 - **“Phenomenologist, Plus Ultra.”** Compare the critical moment with a contrasting experience, separating observed behavior from inference.
 - **“Domain Bridge, Plus Ultra.”** Test the translation against a concrete example and counterexample.
 
-### Saved requests
-
-Use `one-for-all` for new reviews. [`summit`](./skills/summit/SKILL.md) and [`council`](./skills/council/SKILL.md) are compatibility entries for the same workflow. If you install skills individually, install `one-for-all` alongside any saved selector you use.
-
-“Full Summit 9” means “One For All, Plus Ultra, 9”. “Council 9” keeps its unanimous score requirement. Advisory Council requests use coordinator judgment with disclosed dissent. “Implement if Council signs off” still requires unanimous approval unless you explicitly accept coordinator judgment for that action.
-
-The original Council required an Adversarial Reviewer and an Annealer. One For All chooses investigations as needed. Annealer, Adversary, Empiricist and Phenomenologist also work independently.
-
 ## Install
 
 `tangstack` follows the open [Agent Skills](https://agentskills.io) and [Agent Plugins](https://agent-plugins.org) layouts so skills can be installed across harnesses.

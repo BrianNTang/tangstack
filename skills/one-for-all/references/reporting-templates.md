@@ -55,4 +55,4 @@ When the model or tools change, retest the simplest one-sentence instruction wit
 
 ## PR description
 
-When a PR description update is authorized, place a compact **One For All review** section before the final attribution line. Include the reviewed revision, decision rule and outcome, independent challenge, round count, actual roster table, and outstanding blockers. Update the existing section in place, including a legacy Summit or Council review section, preserving unrelated content. Keep a review-only report in the thread.
+When a PR description update is authorized, place a compact **One For All review** section before the final attribution line. Include the reviewed revision, decision rule and outcome, independent challenge, round count, actual roster table, and outstanding blockers. Update an existing One For All section in place and preserve unrelated content. Keep a review-only report in the thread.

@@ -4,9 +4,8 @@ description: >
   Coordinate independent agents for consequential decisions, designs and code
   or PR reviews. Adapt investigations to the evidence and independently challenge
   the winner. Use for "One For All", "One For All 9", reconvening a review
-  or requests for an independent panel. Accept legacy Summit and Council
-  requests. Ignore effort phrases alone, references to fiction and discussion
-  of the skill itself.
+  or requests for an independent panel. Ignore effort phrases alone,
+  references to fiction and discussion of the skill itself.
 ---
 
 # One For All
@@ -21,14 +20,13 @@ Announce the active decision rule, any conditions on further action, the initial
 
 | Request | Decision rule |
 | --- | --- |
-| One For All, Summit or advisory “council” | The coordinator decides on the evidence and reports material dissent. For Council, flag the change from mandatory unanimity at kickoff. |
-| Action conditional on Council sign-off | Require unanimous approval of the exact final version unless the user explicitly accepts coordinator judgment for that action. |
-| Unanimous One For All or unanimous legacy request | Every reviewer must explicitly approve the same final option and version. |
-| One For All N, Summit N or Council N | Require unanimous approval plus an individual score of at least N/10 from each reviewer. N is a threshold, never a headcount. |
+| One For All | The coordinator decides on the evidence and reports material dissent. |
+| Unanimous One For All | Every reviewer must explicitly approve the same final option and version. |
+| One For All N | Require unanimous approval plus an individual score of at least N/10 from each reviewer. N is a threshold, never a headcount. |
 
 Treat a requested score in digits or words as a threshold, including a leading argument after explicit skill selection. “One For All. Plus Ultra. I want a nine.” requires every reviewer to approve and score the final version at least 9/10. The “One” in the name, PR numbers and headcounts are never thresholds.
 
-Apply the same Council rules to conversational requests and the legacy skill selector. “Implement if Council signs off” keeps the original unanimity requirement even if the user does not repeat it. A migration notice or silence cannot waive it. Preserve explicit conditions and numeric thresholds. If the user’s intended authorization is unclear, clarify before acting.
+Preserve explicit conditions and numeric thresholds. If the user’s intended authorization is unclear, clarify before acting.
 
 ## Effort
 
@@ -36,7 +34,7 @@ Apply the same Council rules to conversational requests and the legacy skill sel
 - **Hard** — Challenge the framing and test a serious rival.
 - **Plus Ultra** — Develop a serious alternative that challenges the shared framing, pursue the most consequential remaining uncertainty and have an independent investigator stress the exact winner on a difficult fresh case. Explain any limits. This is maximum effort under any decision rule, with no fixed roster or round count.
 
-“Full Summit” and “Full One For All” select Plus Ultra. “Plus Ultra!” and “United States of Smash” (also “United States Smash”) select maximum effort, including as follow-ups. Ignore these phrases in quoted material or discussion of fiction. Continue the active task using the existing evidence. Keep its scope, permissions, budget and approval rule. Never start a panel from an effort phrase alone.
+“Full One For All”, “Plus Ultra!” and “United States of Smash” (also “United States Smash”) select maximum effort, including as follow-ups. Ignore these phrases in quoted material or discussion of fiction. Continue the active task using the existing evidence. Keep its scope, permissions, budget and approval rule. Never start a panel from an effort phrase alone.
 
 ## Allocate independent work
 
@@ -59,6 +57,6 @@ Withhold approval for a hard requirement violation, missing required proof or re
 
 Use the [decision record](references/reporting-templates.md) to report the recommendation, evidence, dissent, uncertainty and reversal conditions. Respect the user's scope and approval conditions. A review alone authorizes no implementation or publication.
 
-**Reconvene One For All** (also “reconvene the Summit”) from the available record and new evidence. Check prior predictions against actual outcomes, reopen approval if its premises no longer hold, and direct the next investigation accordingly. Keep lessons in the conversation unless the user authorizes durable storage.
+**Reconvene One For All** from the available record and new evidence. Check prior predictions against actual outcomes, reopen approval if its premises no longer hold, and direct the next investigation accordingly. Keep lessons in the conversation unless the user authorizes durable storage.
 
-Inspired by [tstack's council](https://github.com/t3dotgg/tstack/tree/main/skills/council) and [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep).
+Inspired by [tstack](https://github.com/t3dotgg/tstack/tree/main/skills/council) and [jubstack's entropy-sweep](https://github.com/jeffmylife/jubstack/tree/main/skills/entropy-sweep).
