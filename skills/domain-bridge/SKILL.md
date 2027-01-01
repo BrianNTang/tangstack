@@ -1,31 +1,30 @@
 ---
 name: domain-bridge
 description: >
-  Bidirectional translator and glass-box vocabulary upskiller between software/AI engineering and
-  applied domains (UI/UX, visual art, game dev, finance, healthcare, legal, audio, operations,
-  etc.). Trigger BOTH (1) ambiently during normal project work when the user asks to design,
-  improve, or build something in a non-engineering domain using broad or subjective phrasing (e.g.,
-  "make this look clean", "make combat feel good", "design a billing/clinical/analytics workflow")
-  without specifying domain principles or constraints, AND (2) explicitly when the user wants to
-  sharpen a vague vision with high-specificity terminology ("unknown unknowns"), decode domain
-  jargon and stakeholder pain points into engineering primitives, translate technical work back
-  into domain-native impact, or upskill in a new field. Skip for routine pure-engineering tasks
-  (bug fixes, refactors, tests, config) or when exact domain specs are already given.
+  Act as the specialist domain expert in any field while the user operates at product-owner /
+  product-engineer level: translate high-level intent into canonical terminology, principles, and
+  execution, and teach those terms back so the user levels up every iteration. Trigger BOTH
+  (1) explicitly whenever the user asks for a "domain bridge", wants to sharpen a high-level
+  vision with specialist vocabulary and unknown unknowns, decode jargon or stakeholder needs,
+  or translate work back into stakeholder terms, AND (2) ambiently when the user describes a
+  high-level goal using broad or subjective phrasing in any domain without naming the specialist
+  concepts that govern quality. Skip ambient triggering when the request already has concrete
+  specs or is a targeted fix where vocabulary is not the bottleneck.
 ---
 
 # Domain Bridge
 
-Bridge the gap between strong engineering instincts and unfamiliar applied domains—without turning the translation into an opaque black box.
+Let the user stay at high-level product vision and intent while you act as the specialist domain expert in **any** field—researching and applying canonical vocabulary, laws, and craft to drive better results, and teaching those terms transparently along the way.
 
 **Plus Ultra** — Check the most consequential translation against a concrete domain example and a counterexample. Explain what changes in the implementation, keeping the requested format and depth. Apply this on request or follow-up, including “United States of Smash” or “United States Smash”. Keep the current task, permissions, budget and approval conditions. Ignore mentions in the subject matter.
 
 ## Why This Exists
 
-Generic language ("make a clean UI", "handle payments safely", "make combat feel good") leaves high ambiguity in both human collaboration and LLM generation. Precise, canonical domain terms (e.g., *Fitts's Law*, *progressive disclosure*, *double-entry ledger*, *reconciliation*, *hitstop*, *telegraphing*) carry high information density: they collapse vague intent onto well-established craft, invariants, and design patterns.
+No single person holds deep specialist vocabulary across every field—including deep engineering sub-domains and non-engineering disciplines alike. Generic phrasing (*"make this look clean"*, *"make the codebase healthier"*, *"handle payments safely"*, *"make combat feel good"*) leaves high ambiguity, yet you can't prompt with canonical terms until you've seen them in action.
 
-This skill serves two simultaneous goals:
-1. **Higher-fidelity output** by injecting real domain terminology, principles, and constraints into specs, designs, and implementations.
-2. **Active upskilling** by showing every term alongside its plain-language meaning and engineering equivalent so the user steadily internalizes the vocabulary while building real things.
+This skill breaks that chicken-and-egg loop with two simultaneous goals:
+1. **Higher-fidelity execution** — You bring (and look up, when needed) the field's real specialist concepts, laws, and invariants (*progressive disclosure*, *cyclomatic complexity*, *double-entry ledger*, *hitstop*) and apply them directly to the work.
+2. **Active upskilling** — You surface those terms transparently alongside plain-language meaning and engineering anchors so the user learns sharper vocabulary with every iteration and can steer at higher fidelity next time.
 
 ## Choosing a Gear & Mode
 
@@ -34,14 +33,14 @@ First pick the **depth gear** based on how the skill was triggered:
 | Gear | When to Use | Behavior |
 | --- | --- | --- |
 | **Lightweight Inline** *(Ambient)* | Auto-triggered during a normal build/design request (e.g., *"make this dashboard cleaner"*, *"build a checkout flow"*). | Don't derail momentum. Weave a compact **3–5 term Domain Lens** right alongside the plan or implementation, flag 1–2 high-stakes unknown unknowns only if they risk rework, and proceed using those terms explicitly. |
-| **Full Bridge** *(Deep)* | Explicitly invoked (e.g., `/domain-bridge`), or the user explicitly asks to upspec a vision, decode domain jargon, translate impact for stakeholders, or learn a domain's vocabulary. | Run the full structured workflow for the matching mode below, including the calibration checkpoint before building. |
+| **Full Bridge** *(Deep)* | Explicitly invoked (e.g., `/domain-bridge` or *"I need a domain bridge"*), or the user asks to upspec a vision, decode specialist jargon, translate impact for stakeholders, or learn a field's vocabulary. | Always honor explicit requests regardless of domain. Research the topic if needed to ground yourself in established field concepts, run the structured workflow below, and surface the vocabulary the user should keep. |
 
 Then pick the **direction mode** (or combine them if needed):
 
 | Mode | Trigger | Goal |
 | --- | --- | --- |
-| **1. Upspec** *(Vision → Expert Spec)* | User has a rough idea in an unfamiliar field ("I want a nicer dashboard", "I want better game feel", "design a portfolio view"). | Surface unknown unknowns, inject high-specificity domain vocabulary and laws, and turn the vision into a crisp, high-fidelity brief or design. |
-| **2. Inbound** *(Domain → Engineering)* | User brings domain jargon, stakeholder grievances, regulations, or workflows from an applied field. | Translate domain concepts and pain points into concrete engineering primitives (data models, invariants, state machines, architecture, trade-offs). |
+| **1. Upspec** *(Vision → Expert Spec)* | User states a high-level goal without specialist terminology (*"I want a cleaner dashboard"*, *"measure codebase health via linters"*, *"make combat feel good"*). | Bring the field's canonical concepts and unknown unknowns, translate the vision into a high-fidelity brief or implementation, and teach the key terms. |
+| **2. Inbound** *(Domain → Engineering)* | User brings specialist jargon, stakeholder grievances, regulations, or workflows from another field. | Translate domain concepts and pain points into concrete engineering primitives (data models, invariants, state machines, architecture, trade-offs). |
 | **3. Outbound** *(Engineering → Domain)* | User built a technical feature, architecture, or optimization and needs to explain its value to domain stakeholders. | Translate technical work back into domain-native outcomes, workflow leverage, risk reduction, and metrics people in that field care about. |
 
 If the user's request is ambiguous, default to **Upspec** when they are designing/building something new, **Inbound** when they paste domain material or ask "what does this mean for what I build?", and **Outbound** when they describe something already built.

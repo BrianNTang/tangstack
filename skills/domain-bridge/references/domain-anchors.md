@@ -1,10 +1,10 @@
 # Domain Anchors & Discovery Framework
 
-Use this reference to quickly identify high-information-density terms, canonical laws, and honest engineering analogies when bridging into an unfamiliar applied field.
+Use this reference to quickly identify high-information-density terms, canonical laws, and honest engineering analogies when bridging into any domain.
 
 ## The 6-Lens Universal Discovery Framework
 
-For **any** applied domain (even niche ones like maritime logistics, clinical trials, music mastering, or commercial real estate), extract the highest-leverage terms by probing six lenses:
+For **any** domain (deep engineering sub-domains like static analysis, distributed systems, or cryptography, and non-engineering fields like maritime logistics, clinical trials, music mastering, or commercial real estate), extract the highest-leverage terms by probing six lenses:
 
 1. **Laws & Invariants** — What are the non-negotiable physical, perceptual, financial, or regulatory rules? *(Engineering analog: type invariants, ACID guarantees, conservation laws.)*
 2. **Primitives & Taxonomy** — What subtle distinctions have separate nouns because conflating them causes bugs? *(e.g., auth vs. authz; settlement vs. authorization; lead vs. lag indicator.)*

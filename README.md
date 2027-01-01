@@ -35,7 +35,7 @@ Each part works independently.
 
 **How effort is allocated.** The coordinator keeps the user’s goal, operating conditions and shared budget visible across handoffs. Explore unconventional solutions freely. Before paying for another round, compare what it could change with delivering now or working on a more important uncertainty. A withheld approval stays withheld. Independent work can proceed when its own conditions are met.
 
-See [how to replay a review decision](docs/review-replay.md) when changing the coordination policy.
+See [how to replay a review decision](docs/review-replay.md) when changing the coordination policy, and [nightly skill review](docs/nightly-skill-review.md) for the cross-project evidence ledger used to evolve `tangstack`.
 
 ### Plus Ultra
 

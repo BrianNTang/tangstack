@@ -1,7 +1,7 @@
 {
   "name": "tangstack",
   "displayName": "tangstack",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Personal skill stack for AI coding agents, inspired by pstack.",
   "author": {
     "name": "BrianNTang"
